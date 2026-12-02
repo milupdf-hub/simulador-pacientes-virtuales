@@ -1437,7 +1437,8 @@ function comprobarTextos() {   // claves que faltan en algún idioma
     const paso = [1, 2, 2.5, 5, 10].map(f => f * mag).find(p => p >= bruto) || 10 * mag;
     const a = Math.floor(min / paso) * paso, b = Math.ceil(max / paso) * paso;
     const ticks = []; for (let v = a; v <= b + paso / 2; v += paso) ticks.push(+v.toFixed(10));
-    return { a, b, ticks };
+    const decimales = Math.min(3, (String(+paso.toPrecision(6)).split(".")[1] || "").length);   // 2,5 -> 1; 0,02 -> 2
+    return { a, b, ticks, decimales };
   }
 
   function grafica(contenedor, series, op) {
@@ -1448,6 +1449,9 @@ function comprobarTextos() {   // claves que faltan en algún idioma
     if (op.ref) ys.push(op.ref.y);
     const ex = op.xIgual ? escalaBonita(Math.min(...xs), Math.max(...xs), 5) : { a: Math.min(...xs), b: Math.max(...xs), ticks: escalaBonita(Math.min(...xs), Math.max(...xs), 5).ticks.filter(t => t >= Math.min(...xs) - 1e-9 && t <= Math.max(...xs) + 1e-9) };
     let ymin = Math.min(...ys), ymax = Math.max(...ys);
+    // rango mínimo del eje: si la curva casi no cambia (p. ej. la FC sin barorreflejo), el eje no se estira hasta
+    // convertir en picos variaciones de centésimas, y las etiquetas no se repiten (antes: 70, 70, 70…)
+    if (op.yRangoMin && ymax - ymin < op.yRangoMin) { const c = (ymin + ymax) / 2; ymin = c - op.yRangoMin / 2; ymax = c + op.yRangoMin / 2; }
     if (op.yDesdeCero) ymin = Math.min(0, ymin);
     const ey = escalaBonita(ymin, ymax, 4);
     const X = v => m.l + (v - ex.a) / (ex.b - ex.a || 1) * (W - m.l - m.r);
@@ -1455,7 +1459,7 @@ function comprobarTextos() {   // claves que faltan en algún idioma
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": op.aria || "" }, contenedor);
     for (const t of ey.ticks) {
       el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: "var(--sgrid)", "stroke-width": 1 }, svg);
-      const tx = el("text", { x: m.l - 6, y: Y(t) + 4, "text-anchor": "end" }, svg); tx.textContent = (op.yFmt || (v => fmt(v, 0)))(t);
+      const tx = el("text", { x: m.l - 6, y: Y(t) + 4, "text-anchor": "end" }, svg); tx.textContent = (op.yFmt || (v => fmt(v, ey.decimales)))(t);
     }
     el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: "var(--saxis)", "stroke-width": 1 }, svg);
     for (const t of ex.ticks) {
@@ -1800,9 +1804,9 @@ function comprobarTextos() {   // claves que faltan en algún idioma
     if (r.tendencia) {
       const T = r.tendencia;
       grafica($("g-pam"), [{ x: T.t, y: T.PAM, color: "var(--s2)", nombre: tr("s_pam"), unidad: "mmHg" }],
-        { alto: 190, ref: { y: rep.PAM, texto: tr("ref_antes", { x: fmt(rep.PAM, 0) }) }, xEtiqueta: tr("x_tras"), xUnidad: "s", xFmt: t => fmt(t, 0), aria: tr("a_pam") });
+        { alto: 190, yRangoMin: 4, ref: { y: rep.PAM, texto: tr("ref_antes", { x: fmt(rep.PAM, 0) }) }, xEtiqueta: tr("x_tras"), xUnidad: "s", xFmt: t => fmt(t, 0), aria: tr("a_pam") });
       grafica($("g-fc"), [{ x: T.t, y: T.FC, color: "var(--s1)", nombre: tr("s_fc"), unidad: unidadTxt("lpm") }],
-        { alto: 190, ref: { y: rep.FC, texto: tr("ref_antes", { x: fmt(rep.FC, 0) }) }, xEtiqueta: tr("x_tras"), xUnidad: "s", xFmt: t => fmt(t, 0), aria: tr("a_fc") });
+        { alto: 190, yRangoMin: 4, ref: { y: rep.FC, texto: tr("ref_antes", { x: fmt(rep.FC, 0) }) }, xEtiqueta: tr("x_tras"), xUnidad: "s", xFmt: t => fmt(t, 0), aria: tr("a_fc") });
     }
 
     const lista = evaluarCriterios(v, pac.perdida);
