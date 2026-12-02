@@ -60,6 +60,11 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .cabecera h1 { font-family: var(--f-cond); font-weight: 600; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); letter-spacing: -0.01em; }
 .cabecera p { margin: 4px 0 0; color: var(--ink-2); max-width: 62ch; }
 .sello { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 12px; max-width: 100%; }
+.barra-idioma { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.idiomas { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.idiomas button { font: 500 13px var(--f-sans); border: 0; background: transparent; color: var(--ink-2); padding: 6px 12px; cursor: pointer; }
+.idiomas button + button { border-left: 1px solid var(--line-2); }
+.idiomas button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
 
 .app { display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 900px) { .app { grid-template-columns: minmax(0, 1fr); } }
@@ -195,66 +200,69 @@ details p, details li { color: var(--ink-2); font-size: 13.5px; max-width: 75ch;
 </style>
 
 <div class="envoltura">
+  <div class="barra-idioma"><div class="idiomas" role="group" aria-label="Idioma" data-i18n-aria="aria_idiomas">
+    <button type="button" lang="es" data-idioma="es">Español</button><button type="button" lang="fr" data-idioma="fr">Français</button><button type="button" lang="en" data-idioma="en">English</button>
+  </div></div>
   <header class="cabecera">
     <div>
-      <h1>Simulador de pacientes virtuales</h1>
-      <p>Genera un paciente o defínelo tú, y observa su circulación latido a latido: tensión, gasto cardíaco, presiones de llenado y el bucle presión-volumen del ventrículo izquierdo.</p>
+      <h1 data-i18n="titulo">Simulador de pacientes virtuales</h1>
+      <p data-i18n="subtitulo">Genera un paciente o defínelo tú, y observa su circulación latido a latido: tensión, gasto cardíaco, presiones de llenado y el bucle presión-volumen del ventrículo izquierdo. Es la ventana al modelo que genera la base de datos de pacientes virtuales del proyecto.</p>
     </div>
-    <span class="sello">El Miloud Arab Slimani · Smith 2004 · barorreflejo de Ursino 1998 · perfil del paciente · versión final (v6)</span>
+    <span class="sello" data-i18n="sello">El Miloud Arab Slimani · Smith 2004 · barorreflejo de Ursino 1998 · perfil del paciente · versión final (v6)</span>
   </header>
 
   <div class="app">
     <!-- ================================================= CONSOLA -->
-    <aside class="consola" aria-label="Definición del paciente">
+    <aside class="consola" aria-label="Definición del paciente" data-i18n-aria="aria_consola">
       <div class="pestanas" role="tablist">
-        <button role="tab" id="tab-aleatorio" aria-selected="true" aria-controls="modo-aleatorio">Paciente aleatorio</button>
-        <button role="tab" id="tab-crear" aria-selected="false" aria-controls="modo-crear">Crear paciente</button>
+        <button role="tab" id="tab-aleatorio" aria-selected="true" aria-controls="modo-aleatorio" data-i18n="tab_aleatorio">Paciente aleatorio</button>
+        <button role="tab" id="tab-crear" aria-selected="false" aria-controls="modo-crear" data-i18n="tab_crear">Crear paciente</button>
       </div>
 
       <section id="modo-aleatorio" role="tabpanel" aria-labelledby="tab-aleatorio" class="grupo">
-        <label class="etiqueta" for="sel-cohorte">Enfermedad</label>
+        <label class="etiqueta" for="sel-cohorte" data-i18n="enfermedad">Enfermedad</label>
         <select id="sel-cohorte"></select>
-        <label class="casilla"><input type="checkbox" id="chk-criterio" checked> Repetir hasta que el paciente cumpla los criterios clínicos de la enfermedad (como el generador de la base de datos)</label>
-        <label class="casilla"><input type="checkbox" id="chk-perfil" checked> Sortear también el perfil (sexo, edad, altura, peso, tabaco, diabetes). Sin marcar: hombre de 45 años, 1,75 m y 70 kg (el paciente de referencia del modelo)</label>
+        <label class="casilla"><input type="checkbox" id="chk-criterio" checked> <span data-i18n="chk_criterio">Repetir hasta que el paciente cumpla los criterios clínicos de la enfermedad (como el generador de la base de datos)</span></label>
+        <label class="casilla"><input type="checkbox" id="chk-perfil" checked> <span data-i18n="chk_perfil">Sortear también el perfil (sexo, edad, altura, peso, tabaco, diabetes). Sin marcar: hombre de 45 años, 1,75 m y 70 kg (el paciente de referencia del modelo)</span></label>
         <p class="nota" id="nota-cohorte"></p>
-        <button class="boton" id="btn-generar">Generar paciente</button>
+        <button class="boton" id="btn-generar" data-i18n="btn_generar">Generar paciente</button>
       </section>
 
       <section id="modo-crear" role="tabpanel" aria-labelledby="tab-crear" class="grupo" hidden>
         <div class="grupo">
-          <h3>Perfil del paciente</h3>
-          <div class="segmento" role="radiogroup" aria-label="Sexo">
-            <label><input type="radio" name="sexo" id="sexo-h" value="H" checked> Hombre</label>
-            <label><input type="radio" name="sexo" id="sexo-m" value="M"> Mujer</label>
+          <h3 data-i18n="perfil_paciente">Perfil del paciente</h3>
+          <div class="segmento" role="radiogroup" aria-label="Sexo" data-i18n-aria="sexo">
+            <label><input type="radio" name="sexo" id="sexo-h" value="H" checked> <span data-i18n="hombre">Hombre</span></label>
+            <label><input type="radio" name="sexo" id="sexo-m" value="M"> <span data-i18n="mujer">Mujer</span></label>
           </div>
           <div id="deslizadores-perfil" class="grupo"></div>
           <p class="nota" id="resumen-corporal"></p>
-          <label class="casilla"><input type="checkbox" id="chk-fumador"> Fuma (rigidez de la aorta ×1,21)</label>
-          <label class="casilla"><input type="checkbox" id="chk-diabetes"> Diabetes tipo 2 (ventrículo más rígido y algo más de volumen)</label>
-          <label class="etiqueta" for="sel-medicacion">Medicación</label>
+          <label class="casilla"><input type="checkbox" id="chk-fumador"> <span data-i18n="chk_fumador">Fuma (rigidez de la aorta ×1,21)</span></label>
+          <label class="casilla"><input type="checkbox" id="chk-diabetes"> <span data-i18n="chk_diabetes">Diabetes tipo 2 (ventrículo más rígido y algo más de volumen)</span></label>
+          <label class="etiqueta" for="sel-medicacion" data-i18n="medicacion">Medicación</label>
           <select id="sel-medicacion"></select>
           <p class="nota" id="nota-medicacion"></p>
         </div>
         <div id="deslizadores" class="grupo"></div>
         <div class="grupo">
-          <h3>Situación</h3>
-          <div class="segmento" role="radiogroup" aria-label="Situación">
-            <label><input type="radio" name="escenario" id="esc-reposo" value="reposo" checked> En reposo</label>
-            <label><input type="radio" name="escenario" id="esc-hemorragia" value="hemorragia"> Hemorragia aguda</label>
+          <h3 data-i18n="situacion">Situación</h3>
+          <div class="segmento" role="radiogroup" aria-label="Situación" data-i18n-aria="situacion">
+            <label><input type="radio" name="escenario" id="esc-reposo" value="reposo" checked> <span data-i18n="reposo">En reposo</span></label>
+            <label><input type="radio" name="escenario" id="esc-hemorragia" value="hemorragia"> <span data-i18n="hemorragia_aguda">Hemorragia aguda</span></label>
           </div>
           <div id="opciones-hemorragia" class="grupo" hidden>
             <div class="deslizador">
-              <div class="fila"><label for="rng-perdida">Sangre perdida</label><output id="out-perdida"></output></div>
+              <div class="fila"><label for="rng-perdida" data-i18n="sangre_perdida">Sangre perdida</label><output id="out-perdida"></output></div>
               <input type="range" id="rng-perdida" min="5" max="40" step="1" value="20">
-              <small>Porcentaje de la sangre total del paciente (5,3 L en el adulto de referencia, ajustado a su tamaño). Clases ATLS: I &lt; 15 %, II 15–30 %, III 30–40 %, IV &gt; 40 %.</small>
+              <small data-i18n-html="ayuda_perdida">Porcentaje de la sangre total del paciente (5,3 L en el adulto de referencia, ajustado a su tamaño). Clases ATLS: I &lt; 15 %, II 15–30 %, III 30–40 %, IV &gt; 40 %.</small>
             </div>
-            <label class="casilla"><input type="checkbox" id="chk-reflejo" checked> Barorreflejo activo</label>
+            <label class="casilla"><input type="checkbox" id="chk-reflejo" checked> <span data-i18n="chk_reflejo">Barorreflejo activo</span></label>
           </div>
         </div>
         <div class="segmento">
-          <button class="boton-sec" id="btn-normal" type="button">Volver a valores normales</button>
+          <button class="boton-sec" id="btn-normal" type="button" data-i18n="btn_normal">Volver a valores normales</button>
         </div>
-        <button class="boton" id="btn-simular">Simular</button>
+        <button class="boton" id="btn-simular" data-i18n="btn_simular">Simular</button>
       </section>
 
       <div class="progreso" aria-hidden="true"><div id="barra"></div></div>
@@ -262,7 +270,7 @@ details p, details li { color: var(--ink-2); font-size: 13.5px; max-width: 75ch;
     </aside>
 
     <!-- ================================================= MONITOR -->
-    <section class="monitor" aria-label="Resultados de la simulación">
+    <section class="monitor" aria-label="Resultados de la simulación" data-i18n-aria="aria_monitor">
       <div class="ficha">
         <h2 id="titulo-paciente">Paciente</h2>
         <span class="meta" id="meta-paciente"></span>
@@ -271,14 +279,14 @@ details p, details li { color: var(--ink-2); font-size: 13.5px; max-width: 75ch;
 
       <div class="vista" id="vista">
         <figure class="persona">
-          <span class="titulo-fig">El paciente, a escala</span>
+          <span class="titulo-fig" data-i18n="fig_persona">El paciente, a escala</span>
           <div id="fig-persona"></div>
           <figcaption id="cap-persona"></figcaption>
         </figure>
         <figure class="circuito">
-          <span class="titulo-fig">Su circulación</span>
+          <span class="titulo-fig" data-i18n="fig_circuito">Su circulación</span>
           <div id="fig-circuito"></div>
-          <p class="pie-fig">Rojo: sangre oxigenada · azul: sin oxígeno. El grosor del flujo sigue al gasto cardíaco y el corazón late a su frecuencia. Punto verde: normal; ámbar: fuera de lo normal; rojo: grave.</p>
+          <p class="pie-fig" data-i18n="pie_circuito">Rojo: sangre oxigenada · azul: sin oxígeno. El grosor del flujo sigue al gasto cardíaco y el corazón late a su frecuencia. Punto verde: normal; ámbar: fuera de lo normal; rojo: grave.</p>
         </figure>
       </div>
 
@@ -286,61 +294,53 @@ details p, details li { color: var(--ink-2); font-size: 13.5px; max-width: 75ch;
 
       <div class="graficas">
         <article class="panel">
-          <header><h3>Presiones en el corazón izquierdo</h3><span class="sub">últimos 3 latidos · mmHg</span></header>
-          <div class="leyenda"><span><i style="background:var(--s2)"></i>Aorta</span><span><i style="background:var(--s1)"></i>Ventrículo izquierdo</span></div>
+          <header><h3 data-i18n="g_presion_t">Presiones en el corazón izquierdo</h3><span class="sub" data-i18n="g_presion_s">últimos 3 latidos · mmHg</span></header>
+          <div class="leyenda"><span><i style="background:var(--s2)"></i><span data-i18n="ley_aorta">Aorta</span></span><span><i style="background:var(--s1)"></i><span data-i18n="ley_vi">Ventrículo izquierdo</span></span></div>
           <div class="grafica" id="g-presion"></div>
         </article>
         <article class="panel">
-          <header><h3>Bucle presión-volumen</h3><span class="sub">ventrículo izquierdo, último latido</span></header>
+          <header><h3 data-i18n="g_pv_t">Bucle presión-volumen</h3><span class="sub" data-i18n="g_pv_s">ventrículo izquierdo, último latido</span></header>
           <div class="grafica" id="g-pv"></div>
         </article>
       </div>
 
       <article class="panel">
-        <header><h3>Volumen del ventrículo izquierdo</h3><span class="sub">últimos 3 latidos · mL</span></header>
+        <header><h3 data-i18n="g_vol_t">Volumen del ventrículo izquierdo</h3><span class="sub" data-i18n="g_vol_s">últimos 3 latidos · mL</span></header>
         <div class="grafica" id="g-volumen"></div>
       </article>
 
       <div id="bloque-tendencia" hidden>
         <div class="graficas-2">
           <article class="panel">
-            <header><h3>Presión arterial media tras la hemorragia</h3><span class="sub">latido a latido · mmHg</span></header>
+            <header><h3 data-i18n="g_pam_t">Presión arterial media tras la hemorragia</h3><span class="sub" data-i18n="g_pam_s">latido a latido · mmHg</span></header>
             <div class="grafica" id="g-pam"></div>
           </article>
           <article class="panel">
-            <header><h3>Frecuencia cardíaca tras la hemorragia</h3><span class="sub">latido a latido · lpm</span></header>
+            <header><h3 data-i18n="g_fc_t">Frecuencia cardíaca tras la hemorragia</h3><span class="sub" data-i18n="g_fc_s">latido a latido · lpm</span></header>
             <div class="grafica" id="g-fc"></div>
           </article>
         </div>
       </div>
 
       <article class="panel dx">
-        <header><h3>Criterios clínicos que cumple</h3><span class="sub">los mismos que usa el generador de la base de datos</span></header>
+        <header><h3 data-i18n="dx_t">Criterios clínicos que cumple</h3><span class="sub" data-i18n="dx_s">los mismos que usa el generador de la base de datos</span></header>
         <ul id="lista-dx"></ul>
-        <p class="nota">Orientativo: criterios simplificados (guías ESC, clasificación ATLS) aplicados a un modelo. No es un diagnóstico clínico.</p>
+        <p class="nota" data-i18n="dx_nota">Orientativo: criterios simplificados (guías ESC, clasificación ATLS) aplicados a un modelo. No es un diagnóstico clínico.</p>
       </article>
 
       <article class="panel">
-        <header><h3>Parámetros del paciente</h3><span class="sub">valor del modelo y relación con el paciente nominal</span></header>
+        <header><h3 data-i18n="param_t">Parámetros del paciente</h3><span class="sub" data-i18n="param_s">valor del modelo y relación con el paciente nominal</span></header>
         <div class="tabla-env"><table id="tabla-param"></table></div>
-        <div class="segmento" style="margin-top:10px"><button class="boton-sec" id="btn-editar" type="button">Editar este paciente en «Crear paciente»</button></div>
+        <div class="segmento" style="margin-top:10px"><button class="boton-sec" id="btn-editar" type="button" data-i18n="btn_editar">Editar este paciente en «Crear paciente»</button></div>
       </article>
 
       <details class="panel">
-        <summary>Sobre el modelo</summary>
-        <p>Modelo hemodinámico mínimo de Smith, Chase, Nokes, Shaw y Wake (2004): dos ventrículos con interacción a través del septo, pericardio, aorta, vena cava, arteria y vena pulmonares y cuatro válvulas. La versión final de este proyecto (v6) añade el barorreflejo carotídeo de Ursino (1998), una sístole que se acorta al subir la frecuencia, presiones de llenado realistas y un perfil para cada paciente (sexo, edad, tamaño corporal y factores de riesgo de la población española).</p>
-        <ul>
-          <li>Integración con Runge-Kutta de 4.º orden, paso de 1 ms, en tu navegador. Enfermedades crónicas: 60 s con el barorreflejo en reposo. Hemorragia: 30 s de reposo, 40 s de calibración del reflejo y 120 s tras la pérdida de sangre. El shock cardiogénico, que es agudo, se simula igual: reposo de la persona antes del shock, calibración y 120 s con la enfermedad.</li>
-          <li>Validación: 160 pacientes de la base de datos v6 (10 por cohorte, incluidos los shocks y las hemorragias) simulados aquí dan los mismos valores que OpenCOR (diferencia máxima de 0,1 mmHg en la tensión y 0,05 lpm en la FC).</li>
-          <li>Perfil del paciente (secciones 8.5–8.8 de las referencias del proyecto): la edad cambia la resistencia sistémica y la rigidez de la aorta, calibradas para reproducir la tensión por edad del estudio de Framingham (Franklin 1997); el tabaco aumenta la rigidez aórtica un 21 % (Saz-Lara 2021); el tamaño (altura, peso y sexo, fórmula de Nadler) escala volúmenes, rigideces y resistencias de todo el sistema; la diabetes tipo 2 aumenta la presión de llenado 2,5 mmHg (Zoppini 2018, Nagueh 1997); los medicamentos reproducen el efecto medio de los ensayos (Law 2003, McAlister 2009, Beregovich 1975).</li>
-          <li>En el modo aleatorio, el perfil se sortea como en la población española, con la edad y el sexo propios de cada enfermedad: sano e hipertensión según el INE 2025 y la prevalencia de hipertensión por edad y sexo (Di@bet.es); el resto, con la edad media y el % de mujeres de registros clínicos (30–79 años). Altura según el año de nacimiento (desviación típica de Carrascosa 2008), IMC calibrado con la Encuesta de Salud de España 2023, tabaco (ESdE 2023) y diabetes por edad y sexo (Di@bet.es), más frecuente con sobrepeso y obesidad (odds ratio 1,9 y 4,6).</li>
-          <li>El gasto cardíaco se valora como índice cardíaco (gasto / superficie corporal), porque depende del tamaño del paciente. Los umbrales relativos son los de los sanos de la base de datos v6: percentiles de la presión auricular y venosa, y mediana del índice cardíaco de los sanos del mismo sexo (2,8 L/min/m² en hombres y 2,5 en mujeres), porque en el modelo el índice de las mujeres sanas es más bajo.</li>
-          <li>Limitaciones: barorreflejo solo carotídeo y de los primeros minutos (la FC sube menos que en la clínica); sin aurículas ni insuficiencias valvulares; con pérdidas de sangre ≥ 40 % el modelo colapsa.</li>
-        </ul>
+        <summary data-i18n="acerca_t">Sobre el simulador y el modelo</summary>
+        <div id="acerca"></div>
       </details>
     </section>
   </div>
-  <p class="pie">Proyecto de prácticas de El Miloud Arab Slimani (ILIS, Université de Lille) en el instituto DaSCI, Universidad de Granada, 2026. Datos sintéticos: no corresponden a personas reales. Herramienta docente y de investigación: no sirve para diagnosticar ni tratar a pacientes.</p>
+  <p class="pie" data-i18n="pie">Proyecto de prácticas de El Miloud Arab Slimani (ILIS, Université de Lille) en el instituto DaSCI, Universidad de Granada, 2026. Datos sintéticos: no corresponden a personas reales. Herramienta docente y de investigación: no sirve para diagnosticar ni tratar a pacientes.</p>
 </div>
 
 <script type="text/plain" id="codigo-modelo">/*
@@ -719,6 +719,439 @@ self.onmessage = function (ev) {
 </script>
 
 <script>
+/* Textos de la página en español, francés e inglés. Para añadir un idioma: una entrada más con las mismas claves
+   (comprobarTextos() en la consola lista las que faltan). {x} se sustituye por un valor. */
+const I18N = {
+  es: {
+    nombre: "Español", loc: "es-ES",
+    ui: {
+      titulo: "Simulador de pacientes virtuales",
+      subtitulo: "Genera un paciente o defínelo tú, y observa su circulación latido a latido: tensión, gasto cardíaco, presiones de llenado y el bucle presión-volumen del ventrículo izquierdo. Es la ventana al modelo que genera la base de datos de pacientes virtuales del proyecto.",
+      sello: "El Miloud Arab Slimani · Smith 2004 · barorreflejo de Ursino 1998 · perfil del paciente · versión final (v6)",
+      aria_idiomas: "Idioma", aria_consola: "Definición del paciente", aria_monitor: "Resultados de la simulación",
+      tab_aleatorio: "Paciente aleatorio", tab_crear: "Crear paciente", enfermedad: "Enfermedad",
+      chk_criterio: "Repetir hasta que el paciente cumpla los criterios clínicos de la enfermedad (como el generador de la base de datos)",
+      chk_perfil: "Sortear también el perfil (sexo, edad, altura, peso, tabaco, diabetes). Sin marcar: hombre de 45 años, 1,75 m y 70 kg (el paciente de referencia del modelo)",
+      btn_generar: "Generar paciente", perfil_paciente: "Perfil del paciente", sexo: "Sexo", hombre: "Hombre", mujer: "Mujer",
+      chk_fumador: "Fuma (rigidez de la aorta ×1,21)", chk_diabetes: "Diabetes tipo 2 (ventrículo más rígido y algo más de volumen)",
+      medicacion: "Medicación", situacion: "Situación", reposo: "En reposo", hemorragia_aguda: "Hemorragia aguda",
+      sangre_perdida: "Sangre perdida",
+      ayuda_perdida: "Porcentaje de la sangre total del paciente (5,3 L en el adulto de referencia, ajustado a su tamaño). Clases ATLS: I &lt; 15 %, II 15–30 %, III 30–40 %, IV &gt; 40 %.",
+      chk_reflejo: "Barorreflejo activo", btn_normal: "Volver a valores normales", btn_simular: "Simular",
+      preparando: "Preparando el modelo…", paciente: "Paciente",
+      fig_persona: "El paciente, a escala", fig_circuito: "Su circulación",
+      pie_circuito: "Rojo: sangre oxigenada · azul: sin oxígeno. El grosor del flujo sigue al gasto cardíaco y el corazón late a su frecuencia. Punto verde: normal; ámbar: fuera de lo normal; rojo: grave.",
+      g_presion_t: "Presiones en el corazón izquierdo", g_presion_s: "últimos 3 latidos · mmHg", ley_aorta: "Aorta", ley_vi: "Ventrículo izquierdo",
+      g_pv_t: "Bucle presión-volumen", g_pv_s: "ventrículo izquierdo, último latido",
+      g_vol_t: "Volumen del ventrículo izquierdo", g_vol_s: "últimos 3 latidos · mL",
+      g_pam_t: "Presión arterial media tras la hemorragia", g_pam_s: "latido a latido · mmHg",
+      g_fc_t: "Frecuencia cardíaca tras la hemorragia", g_fc_s: "latido a latido · lpm",
+      dx_t: "Criterios clínicos que cumple", dx_s: "los mismos que usa el generador de la base de datos",
+      dx_nota: "Orientativo: criterios simplificados (guías ESC, clasificación ATLS) aplicados a un modelo. No es un diagnóstico clínico.",
+      param_t: "Parámetros del paciente", param_s: "valor del modelo y relación con el paciente nominal",
+      btn_editar: "Editar este paciente en «Crear paciente»", acerca_t: "Sobre el simulador y el modelo",
+      pie: "Proyecto de prácticas de El Miloud Arab Slimani (ILIS, Université de Lille) en el instituto DaSCI, Universidad de Granada, 2026. Datos sintéticos: no corresponden a personas reales. Herramienta docente y de investigación: no sirve para diagnosticar ni tratar a pacientes.",
+      // valores y textos generados
+      anios: "{e} años", fumador_H: "fumador", fumador_M: "fumadora", Fumador_H: "Fumador", Fumador_M: "Fumadora",
+      diabetes2: "diabetes tipo 2", Diabetes2: "Diabetes tipo 2", imc: "IMC",
+      alto: "▲ Alto", bajo: "▼ Bajo", normal: "● Normal", ref_normal: "Normal: {r}",
+      vs_antes: "{d} {u} vs. antes", antes_pa: "antes {s}/{d}", media_menor: "media < 20",
+      t_pa: "Presión arterial", t_fc: "Frecuencia cardíaca", t_gc: "Gasto cardíaco", t_ic: "Índice cardíaco",
+      t_fe: "Fracción de eyección", t_pvc: "Presión venosa central", t_pai: "Aurícula izquierda", t_pap: "Arteria pulmonar",
+      t_edv: "Volumen telediastólico",
+      s_aorta: "Aorta", s_vi: "Ventrículo izq.", s_volvi: "Volumen VI", s_pv: "Bucle PV", s_pam: "PAM", s_fc: "FC",
+      x_tiempo: "tiempo (s)", x_volumen: "volumen (mL)", x_tras: "segundos tras la hemorragia", ref_antes: "antes: {x}",
+      a_presion: "Presión aórtica y ventricular", a_volumen: "Volumen del ventrículo izquierdo", a_pv: "Bucle presión-volumen",
+      a_pam: "PAM tras la hemorragia", a_fc: "FC tras la hemorragia",
+      edemas: "edemas", persona_aria: "{s} de {e} años, {a} cm y {p} kg, a escala", edad_sexo: "{s}, {e} años",
+      sig_perdida: "Ha perdido el {x} % de su sangre", sig_shock: "Piel pálida y fría: tensión baja (PAS {x} mmHg)",
+      sig_edema: "Piernas hinchadas (edemas): presión venosa alta ({x} mmHg)",
+      sig_congestion: "Le cuesta respirar: los pulmones se congestionan (aurícula izquierda {x} mmHg)",
+      sig_hta: "Hipertensión grave ({x}/{y} mmHg): puede dar dolor de cabeza", sig_taqui: "Taquicardia: el corazón late deprisa ({x} lpm)",
+      sin_factores: "Sin tabaco, diabetes ni medicación", que_notaria: "Qué notaría el paciente",
+      signos_nota: "Signos típicos de estos valores; la figura es una ilustración.",
+      c_aria: "Esquema de la circulación con la tensión, las presiones y el gasto cardíaco del paciente",
+      c_pulmones: "Pulmones", c_congestion: "congestión", c_cuerpo: "Resto del cuerpo", c_ic: "IC", c_fin: "Tamaño al final de la contracción",
+      c_vd: "VD", c_vi: "VI", c_fe: "FE", c_estenosis: "estenosis {x} mmHg", c_aorta: "Aorta", c_pam: "mmHg · PAM {x}",
+      c_vc: "Vena cava", c_pvc: "mmHg (PVC)", c_ap: "Art. pulmonar", c_ai: "Aurícula izq.", c_lpm: "lpm", c_gc: "Gasto cardíaco",
+      dx_ninguno_sano: "Ninguno: valores de una persona sana", dx_sano_txt: "Tensión, FE y gasto cardíaco dentro de lo normal.",
+      dx_ninguno: "Ninguno de los criterios de enfermedad",
+      dx_ninguno_txt: "Algún valor está fuera de lo normal, pero no cumple los criterios completos de ninguna enfermedad.",
+      th_param: "Parámetro", th_valor: "Valor", th_unidad: "Unidad", th_vs: "vs. nominal", th_perfil: "Perfil", th_finales: "Parámetros finales del modelo",
+      f_edad: "Edad → resistencia sistémica · rigidez aórtica", f_tabaco: "incluye tabaco ×{x}", f_sc: "Superficie corporal",
+      f_tamano: "Tamaño del sistema (s)", f_tamano_txt: "volúmenes ×s, rigideces y resistencias ÷s", f_sangre: "Sangre total del modelo",
+      f_activa: "Sangre activa (volumen tensionado)", f_diab: "Diabetes → rigidez en el llenado", f_diab_vol: "+{x} mL de volumen",
+      f_med: "Medicación", f_perdida: "Sangre perdida", f_del_total: "{x} % del total",
+      sim_intento: "Simulando paciente… (intento {n})", meta_1: "paciente aleatorio · 1 intento · {s} s",
+      meta_n: "paciente aleatorio · {n} intentos · {s} s",
+      no_encontrado: "No se encontró un paciente que cumpla los criterios en 25 intentos; se muestra el último.",
+      fin_hem: "Hemorragia del {x} % simulada: reposo, calibración del reflejo y 2 minutos después.",
+      fin_agudo: "Shock agudo simulado: reposo antes del shock, calibración del reflejo y 2 minutos después.",
+      fin_cronico: "Simulación completada: 60 s, valores de los 5 últimos latidos.", fallo: "La simulación falló: {e}",
+      sim_hem: "Simulando: reposo, calibración del reflejo y hemorragia…", sim_60: "Simulando 60 s…",
+      creado: "Paciente creado", creado_hem: "Paciente creado · hemorragia del {x} %", sin_reflejo: " sin barorreflejo",
+      meta_calculo: "{s} s de cálculo",
+      aviso_inestable: "Aviso: el paciente no llega a un equilibrio estable (la tensión cambia de un latido a otro).",
+      completada: "Simulación completada.",
+      resumen: "IMC <b>{imc}</b> ({cat}) · superficie {sc} m² · tamaño ×{s}<br>Por la edad{tab}: resistencia ×{fr}, rigidez aórtica ×{fe}",
+      resumen_tabaco: " y el tabaco", out_perdida: "{p} % · {ml} mL",
+      patologia: "Patología: {x}. ", n_perdida: "pérdida del {a}–{b} % de la sangre, con barorreflejo",
+      n_liquido: "{a}–{b} mL de líquido retenido", n_vd: "ventrículo derecho afectado en 1 de cada 3 pacientes",
+      n_agudo: "shock agudo, con barorreflejo", n_fc: "frecuencia cardíaca de base +{n} lpm",
+      n_pai: "IC estable: se descartan los pacientes con presión de enclavamiento > {n} mmHg",
+      n_variacion: "Cada persona varía ±20 % alrededor de los valores normales.",
+      copiado: "Paciente copiado. Cambia los valores y pulsa «Simular». (Los parámetros sin deslizador conservan los valores normales).",
+      sim_nominal: "Simulando el paciente nominal…", nominal: "Paciente nominal (sano)", meta_nominal: "valores normales del modelo · {s} s",
+      listo: "Listo. Genera un paciente aleatorio o crea uno.", no_inicia: "No se pudo iniciar el modelo: {e}",
+      // criterios clínicos
+      dx_hta: "Hipertensión arterial", dx_grado: "grado {n}", dx_hta_c: "PAS ≥ 140 o PAD ≥ 90 mmHg",
+      dx_icfer: "IC con fracción de eyección reducida", dx_icfer_c: "FE ≤ 40 % con PAS ≥ 90",
+      dx_icfep: "IC con fracción de eyección conservada", dx_icfep_c: "FE ≥ 50 % y presión de la aurícula izquierda > {x} mmHg (p95 de los sanos)",
+      dx_icd: "Insuficiencia cardíaca derecha", dx_icd_c: "PVC > {x} mmHg e índice cardíaco < {y} L/min/m² (mediana de los sanos del mismo sexo)",
+      dx_htp: "Hipertensión pulmonar", dx_htp_c: "Presión arterial pulmonar media > 20 mmHg",
+      dx_ea: "Estenosis aórtica", dx_grave: "grave", dx_moderada: "moderada", dx_ea_c: "Gradiente aórtico medio ≥ 20 mmHg (grave ≥ 40)",
+      dx_em: "Estenosis mitral", dx_em_c: "Gradiente mitral medio ≥ 5 mmHg y presión auricular alta",
+      dx_shc: "Shock cardiogénico", dx_shc_c: "PAS < 90, FE ≤ 40 %, índice cardíaco < {x} L/min/m² y presiones de llenado altas",
+      dx_shd: "Shock distributivo", dx_shd_c: "PAM < 65 mmHg con índice cardíaco normal o alto",
+      dx_hc: "Hemorragia compensada (hipovolemia)", dx_hc_c: "Tras perder sangre: PAS ≥ 90 y presión de la aurícula izquierda < {x} mmHg",
+      dx_shh: "Shock hipovolémico", dx_shh_c: "Tras perder sangre: PAS < 90 mmHg",
+    },
+    coh: { sana: "Sano", hipertension: "Hipertensión", ic_fe_reducida: "Insuficiencia cardíaca con FE reducida",
+      ic_fe_conservada: "Insuficiencia cardíaca con FE conservada", ic_derecha: "Insuficiencia cardíaca derecha",
+      hipertension_pulmonar: "Hipertensión pulmonar", estenosis_aortica: "Estenosis aórtica", estenosis_mitral: "Estenosis mitral",
+      shock_cardiogenico: "Shock cardiogénico", shock_distributivo: "Shock distributivo", hemorragia_compensada: "Hemorragia compensada",
+      shock_hemorragico: "Shock hemorrágico", hta_icfep: "Hipertensión + IC con FE conservada",
+      hta_estenosis_aortica: "Hipertensión + estenosis aórtica", hta_icfer: "Hipertensión + IC con FE reducida",
+      ic_biventricular: "Insuficiencia cardíaca biventricular" },
+    param: { E_es_lvf: "Contractilidad del VI", E_es_rvf: "Contractilidad del VD", P_0_lvf: "Rigidez diastólica del VI (escala)",
+      lambda_lvf: "Rigidez diastólica del VI (exponencial)", R_sys: "Resistencia sistémica", R_pul: "Resistencia pulmonar",
+      R_av: "Resistencia de la válvula aórtica", R_mt: "Resistencia de la válvula mitral", E_es_ao: "Rigidez de la aorta",
+      E_es_vc: "Rigidez de la vena cava", E_es_pa: "Rigidez de la arteria pulmonar", period: "Duración del latido en reposo" },
+    med: {
+      ninguno: { nombre: "Ninguna" },
+      ieca: { nombre: "IECA / ARA-II", corto: "IECA/ARA-II", nota: "Vasodilatador. En un hipertenso de 154/97 baja ≈ 9/5 mmHg (Law 2003)." },
+      calcio: { nombre: "Calcioantagonista", nota: "Vasodilatador. Misma eficacia media que los IECA (Law 2003)." },
+      diuretico: { nombre: "Diurético (tiazida)", nota: "Efecto a las semanas: baja la resistencia periférica (Sica 2004). La pérdida de líquido de los primeros días no se modela." },
+      betabloqueante: { nombre: "Betabloqueante", nota: "FC −10 lpm, menos contractilidad y gasto (−20 %), más resistencia." },
+      dobutamina: { nombre: "Dobutamina (perfusión)", nota: "Inótropo para la IC grave o el shock cardiogénico (Beregovich 1975: gasto × 1,7)." },
+    },
+    grupo: { vi: "Ventrículo izquierdo", vd: "Ventrículo derecho", vasos: "Vasos", valvulas: "Válvulas", volritmo: "Volumen y ritmo" },
+    desliz: {
+      edad: ["Edad", "Calibrada con Framingham entre 30 y 80 años (fuera de ese rango se mantiene el extremo)"],
+      altura: ["Altura"], peso: ["Peso"],
+      E_es_lvf: ["Contractilidad", "Baja en la insuficiencia cardíaca con FE reducida y en el shock cardiogénico"],
+      lambda_lvf: ["Rigidez en el llenado", "Alta en la IC con FE conservada (ventrículo rígido)"],
+      E_es_rvf: ["Contractilidad", "Baja en la insuficiencia cardíaca derecha"],
+      R_sys: ["Resistencia sistémica", "Alta en la hipertensión; baja en el shock distributivo. Se suma al efecto de la edad"],
+      E_es_ao: ["Rigidez de la aorta", "Alta en la hipertensión. Se suma al efecto de la edad y del tabaco"],
+      R_pul: ["Resistencia pulmonar", "Alta en la hipertensión pulmonar"],
+      R_av: ["Estrechez de la válvula aórtica", "Estenosis aórtica: moderada desde ×3–4, grave desde ×8–10 aprox."],
+      R_mt: ["Estrechez de la válvula mitral", "Estenosis mitral"],
+      vol: ["Sangre extra (retención de líquido)", "Para un adulto de referencia; se ajusta al tamaño del paciente. La insuficiencia cardíaca retiene líquido"],
+      fc: ["Frecuencia cardíaca en reposo", "Sin medicación. Media en reposo: 71 lpm hombres, 73–76 mujeres (NHANES)"],
+    },
+    u: { años: "años", lpm: "lpm" },
+    imc: { "bajo peso": "bajo peso", normal: "normal", sobrepeso: "sobrepeso", obesidad: "obesidad" },
+    acerca: `<p><b>Simulador y base de datos.</b> El resultado principal del proyecto es una base de datos de pacientes virtuales: miles de pacientes sanos y enfermos ya simulados y etiquetados (hasta 32 000), para estudiar las enfermedades cardiovasculares y para entrenar y evaluar algoritmos de inteligencia artificial. Este simulador es la ventana al modelo que genera esa base: simula un paciente cada vez, con las mismas reglas que el generador, para ver al momento cómo cambian la tensión, el gasto cardíaco o la fracción de eyección al cambiar un parámetro. Sirve para entender el modelo, para enseñar y para hacer demostraciones; para trabajar con muchos pacientes a la vez se usa la base de datos.</p>
+        <p>Modelo hemodinámico mínimo de Smith, Chase, Nokes, Shaw y Wake (2004): dos ventrículos con interacción a través del septo, pericardio, aorta, vena cava, arteria y vena pulmonares y cuatro válvulas. La versión final de este proyecto (v6) añade el barorreflejo carotídeo de Ursino (1998), una sístole que se acorta al subir la frecuencia, presiones de llenado realistas y un perfil para cada paciente (sexo, edad, tamaño corporal y factores de riesgo de la población española).</p>
+        <ul>
+          <li>Integración con Runge-Kutta de 4.º orden, paso de 1 ms, en tu navegador. Enfermedades crónicas: 60 s con el barorreflejo en reposo. Hemorragia: 30 s de reposo, 40 s de calibración del reflejo y 120 s tras la pérdida de sangre. El shock cardiogénico, que es agudo, se simula igual: reposo de la persona antes del shock, calibración y 120 s con la enfermedad.</li>
+          <li>Validación: 160 pacientes de la base de datos v6 (10 por cohorte, incluidos los shocks y las hemorragias) simulados aquí dan los mismos valores que OpenCOR (diferencia máxima de 0,1 mmHg en la tensión y 0,05 lpm en la FC).</li>
+          <li>Perfil del paciente (secciones 8.5–8.8 de las referencias del proyecto): la edad cambia la resistencia sistémica y la rigidez de la aorta, calibradas para reproducir la tensión por edad del estudio de Framingham (Franklin 1997); el tabaco aumenta la rigidez aórtica un 21 % (Saz-Lara 2021); el tamaño (altura, peso y sexo, fórmula de Nadler) escala volúmenes, rigideces y resistencias de todo el sistema; la diabetes tipo 2 aumenta la presión de llenado 2,5 mmHg (Zoppini 2018, Nagueh 1997); los medicamentos reproducen el efecto medio de los ensayos (Law 2003, McAlister 2009, Beregovich 1975).</li>
+          <li>En el modo aleatorio, el perfil se sortea como en la población española, con la edad y el sexo propios de cada enfermedad: sano e hipertensión según el INE 2025 y la prevalencia de hipertensión por edad y sexo (Di@bet.es); el resto, con la edad media y el % de mujeres de registros clínicos (30–79 años). Altura según el año de nacimiento (desviación típica de Carrascosa 2008), IMC calibrado con la Encuesta de Salud de España 2023, tabaco (ESdE 2023) y diabetes por edad y sexo (Di@bet.es), más frecuente con sobrepeso y obesidad (odds ratio 1,9 y 4,6).</li>
+          <li>El gasto cardíaco se valora como índice cardíaco (gasto / superficie corporal), porque depende del tamaño del paciente. Los umbrales relativos son los de los sanos de la base de datos v6: percentiles de la presión auricular y venosa, y mediana del índice cardíaco de los sanos del mismo sexo (2,8 L/min/m² en hombres y 2,5 en mujeres), porque en el modelo el índice de las mujeres sanas es más bajo.</li>
+          <li>Limitaciones: barorreflejo solo carotídeo y de los primeros minutos (la FC sube menos que en la clínica); sin aurículas ni insuficiencias valvulares; con pérdidas de sangre ≥ 40 % el modelo colapsa.</li>
+        </ul>`,
+  },
+
+  fr: {
+    nombre: "Français", loc: "fr-FR",
+    ui: {
+      titulo: "Simulateur de patients virtuels",
+      subtitulo: "Générez un patient ou définissez-le vous-même, et observez sa circulation battement par battement : tension, débit cardiaque, pressions de remplissage et boucle pression-volume du ventricule gauche. C'est la fenêtre sur le modèle qui génère la base de données de patients virtuels du projet.",
+      sello: "El Miloud Arab Slimani · Smith 2004 · baroréflexe d'Ursino 1998 · profil du patient · version finale (v6)",
+      aria_idiomas: "Langue", aria_consola: "Définition du patient", aria_monitor: "Résultats de la simulation",
+      tab_aleatorio: "Patient aléatoire", tab_crear: "Créer un patient", enfermedad: "Maladie",
+      chk_criterio: "Recommencer jusqu'à ce que le patient remplisse les critères cliniques de la maladie (comme le générateur de la base de données)",
+      chk_perfil: "Tirer aussi le profil au sort (sexe, âge, taille, poids, tabac, diabète). Décoché : homme de 45 ans, 1,75 m et 70 kg (le patient de référence du modèle)",
+      btn_generar: "Générer un patient", perfil_paciente: "Profil du patient", sexo: "Sexe", hombre: "Homme", mujer: "Femme",
+      chk_fumador: "Fume (rigidité de l'aorte ×1,21)", chk_diabetes: "Diabète de type 2 (ventricule plus rigide et un peu plus de volume)",
+      medicacion: "Traitement", situacion: "Situation", reposo: "Au repos", hemorragia_aguda: "Hémorragie aiguë",
+      sangre_perdida: "Sang perdu",
+      ayuda_perdida: "Pourcentage du sang total du patient (5,3 L chez l'adulte de référence, ajusté à sa corpulence). Classes ATLS : I &lt; 15 %, II 15–30 %, III 30–40 %, IV &gt; 40 %.",
+      chk_reflejo: "Baroréflexe actif", btn_normal: "Revenir aux valeurs normales", btn_simular: "Simuler",
+      preparando: "Préparation du modèle…", paciente: "Patient",
+      fig_persona: "Le patient, à l'échelle", fig_circuito: "Sa circulation",
+      pie_circuito: "Rouge : sang oxygéné · bleu : sang désoxygéné. L'épaisseur du flux suit le débit cardiaque et le cœur bat à sa fréquence. Point vert : normal ; ambre : hors des valeurs normales ; rouge : grave.",
+      g_presion_t: "Pressions dans le cœur gauche", g_presion_s: "3 derniers battements · mmHg", ley_aorta: "Aorte", ley_vi: "Ventricule gauche",
+      g_pv_t: "Boucle pression-volume", g_pv_s: "ventricule gauche, dernier battement",
+      g_vol_t: "Volume du ventricule gauche", g_vol_s: "3 derniers battements · mL",
+      g_pam_t: "Pression artérielle moyenne après l'hémorragie", g_pam_s: "battement par battement · mmHg",
+      g_fc_t: "Fréquence cardiaque après l'hémorragie", g_fc_s: "battement par battement · bpm",
+      dx_t: "Critères cliniques remplis", dx_s: "les mêmes que ceux du générateur de la base de données",
+      dx_nota: "Indicatif : critères simplifiés (recommandations de l'ESC, classification ATLS) appliqués à un modèle. Ce n'est pas un diagnostic clinique.",
+      param_t: "Paramètres du patient", param_s: "valeur dans le modèle et rapport au patient nominal",
+      btn_editar: "Modifier ce patient dans « Créer un patient »", acerca_t: "À propos du simulateur et du modèle",
+      pie: "Projet de stage d'El Miloud Arab Slimani (ILIS, Université de Lille) à l'institut DaSCI, Université de Grenade, 2026. Données synthétiques : elles ne correspondent à aucune personne réelle. Outil pédagogique et de recherche : il ne sert pas à diagnostiquer ni à traiter des patients.",
+      anios: "{e} ans", fumador_H: "fumeur", fumador_M: "fumeuse", Fumador_H: "Fumeur", Fumador_M: "Fumeuse",
+      diabetes2: "diabète de type 2", Diabetes2: "Diabète de type 2", imc: "IMC",
+      alto: "▲ Élevé", bajo: "▼ Bas", normal: "● Normal", ref_normal: "Norme : {r}",
+      vs_antes: "{d} {u} vs avant", antes_pa: "avant {s}/{d}", media_menor: "moyenne < 20",
+      t_pa: "Pression artérielle", t_fc: "Fréquence cardiaque", t_gc: "Débit cardiaque", t_ic: "Index cardiaque",
+      t_fe: "Fraction d'éjection", t_pvc: "Pression veineuse centrale", t_pai: "Oreillette gauche", t_pap: "Artère pulmonaire",
+      t_edv: "Volume télédiastolique",
+      s_aorta: "Aorte", s_vi: "Ventricule g.", s_volvi: "Volume VG", s_pv: "Boucle PV", s_pam: "PAM", s_fc: "FC",
+      x_tiempo: "temps (s)", x_volumen: "volume (mL)", x_tras: "secondes après l'hémorragie", ref_antes: "avant : {x}",
+      a_presion: "Pression aortique et ventriculaire", a_volumen: "Volume du ventricule gauche", a_pv: "Boucle pression-volume",
+      a_pam: "PAM après l'hémorragie", a_fc: "FC après l'hémorragie",
+      edemas: "œdèmes", persona_aria: "{s} de {e} ans, {a} cm et {p} kg, à l'échelle", edad_sexo: "{s}, {e} ans",
+      sig_perdida: "A perdu {x} % de son sang", sig_shock: "Peau pâle et froide : tension basse (PAS {x} mmHg)",
+      sig_edema: "Jambes gonflées (œdèmes) : pression veineuse élevée ({x} mmHg)",
+      sig_congestion: "Respire avec difficulté : les poumons se congestionnent (oreillette gauche {x} mmHg)",
+      sig_hta: "Hypertension sévère ({x}/{y} mmHg) : peut donner des maux de tête", sig_taqui: "Tachycardie : le cœur bat vite ({x} bpm)",
+      sin_factores: "Ni tabac, ni diabète, ni traitement", que_notaria: "Ce que ressentirait le patient",
+      signos_nota: "Signes typiques de ces valeurs ; la figure est une illustration.",
+      c_aria: "Schéma de la circulation avec la tension, les pressions et le débit cardiaque du patient",
+      c_pulmones: "Poumons", c_congestion: "congestion", c_cuerpo: "Reste du corps", c_ic: "IC", c_fin: "Taille en fin de contraction",
+      c_vd: "VD", c_vi: "VG", c_fe: "FE", c_estenosis: "sténose {x} mmHg", c_aorta: "Aorte", c_pam: "mmHg · PAM {x}",
+      c_vc: "Veine cave", c_pvc: "mmHg (PVC)", c_ap: "Art. pulmonaire", c_ai: "Oreillette g.", c_lpm: "bpm", c_gc: "Débit cardiaque",
+      dx_ninguno_sano: "Aucun : valeurs d'une personne en bonne santé", dx_sano_txt: "Tension, FE et débit cardiaque dans les valeurs normales.",
+      dx_ninguno: "Aucun des critères de maladie",
+      dx_ninguno_txt: "Certaines valeurs sont hors des normes, mais le patient ne remplit les critères complets d'aucune maladie.",
+      th_param: "Paramètre", th_valor: "Valeur", th_unidad: "Unité", th_vs: "vs nominal", th_perfil: "Profil", th_finales: "Paramètres finaux du modèle",
+      f_edad: "Âge → résistance systémique · rigidité aortique", f_tabaco: "tabac compris ×{x}", f_sc: "Surface corporelle",
+      f_tamano: "Taille du système (s)", f_tamano_txt: "volumes ×s, rigidités et résistances ÷s", f_sangre: "Sang total du modèle",
+      f_activa: "Sang actif (volume contraint)", f_diab: "Diabète → rigidité au remplissage", f_diab_vol: "+{x} mL de volume",
+      f_med: "Traitement", f_perdida: "Sang perdu", f_del_total: "{x} % du total",
+      sim_intento: "Simulation du patient… (essai {n})", meta_1: "patient aléatoire · 1 essai · {s} s",
+      meta_n: "patient aléatoire · {n} essais · {s} s",
+      no_encontrado: "Aucun patient remplissant les critères n'a été trouvé en 25 essais ; le dernier est affiché.",
+      fin_hem: "Hémorragie de {x} % simulée : repos, calibration du réflexe et 2 minutes après.",
+      fin_agudo: "Choc aigu simulé : repos avant le choc, calibration du réflexe et 2 minutes après.",
+      fin_cronico: "Simulation terminée : 60 s, valeurs des 5 derniers battements.", fallo: "La simulation a échoué : {e}",
+      sim_hem: "Simulation : repos, calibration du réflexe et hémorragie…", sim_60: "Simulation de 60 s…",
+      creado: "Patient créé", creado_hem: "Patient créé · hémorragie de {x} %", sin_reflejo: " sans baroréflexe",
+      meta_calculo: "{s} s de calcul",
+      aviso_inestable: "Attention : le patient n'atteint pas un équilibre stable (la tension varie d'un battement à l'autre).",
+      completada: "Simulation terminée.",
+      resumen: "IMC <b>{imc}</b> ({cat}) · surface {sc} m² · taille ×{s}<br>Du fait de l'âge{tab} : résistance ×{fr}, rigidité aortique ×{fe}",
+      resumen_tabaco: " et du tabac", out_perdida: "{p} % · {ml} mL",
+      patologia: "Pathologie : {x}. ", n_perdida: "perte de {a} à {b} % du sang, avec baroréflexe",
+      n_liquido: "{a} à {b} mL de liquide retenu", n_vd: "ventricule droit atteint chez 1 patient sur 3",
+      n_agudo: "choc aigu, avec baroréflexe", n_fc: "fréquence cardiaque de base +{n} bpm",
+      n_pai: "IC stable : les patients dont la pression capillaire pulmonaire dépasse {n} mmHg sont écartés",
+      n_variacion: "Chaque personne varie de ±20 % autour des valeurs normales.",
+      copiado: "Patient copié. Modifiez les valeurs et cliquez sur « Simuler ». (Les paramètres sans curseur gardent leurs valeurs normales.)",
+      sim_nominal: "Simulation du patient nominal…", nominal: "Patient nominal (sain)", meta_nominal: "valeurs normales du modèle · {s} s",
+      listo: "Prêt. Générez un patient aléatoire ou créez-en un.", no_inicia: "Impossible de démarrer le modèle : {e}",
+      dx_hta: "Hypertension artérielle", dx_grado: "grade {n}", dx_hta_c: "PAS ≥ 140 ou PAD ≥ 90 mmHg",
+      dx_icfer: "IC à fraction d'éjection réduite", dx_icfer_c: "FE ≤ 40 % avec PAS ≥ 90",
+      dx_icfep: "IC à fraction d'éjection préservée", dx_icfep_c: "FE ≥ 50 % et pression de l'oreillette gauche > {x} mmHg (p95 des sujets sains)",
+      dx_icd: "Insuffisance cardiaque droite", dx_icd_c: "PVC > {x} mmHg et index cardiaque < {y} L/min/m² (médiane des sujets sains du même sexe)",
+      dx_htp: "Hypertension pulmonaire", dx_htp_c: "Pression artérielle pulmonaire moyenne > 20 mmHg",
+      dx_ea: "Rétrécissement aortique", dx_grave: "sévère", dx_moderada: "modéré", dx_ea_c: "Gradient aortique moyen ≥ 20 mmHg (sévère ≥ 40)",
+      dx_em: "Rétrécissement mitral", dx_em_c: "Gradient mitral moyen ≥ 5 mmHg et pression auriculaire élevée",
+      dx_shc: "Choc cardiogénique", dx_shc_c: "PAS < 90, FE ≤ 40 %, index cardiaque < {x} L/min/m² et pressions de remplissage élevées",
+      dx_shd: "Choc distributif", dx_shd_c: "PAM < 65 mmHg avec index cardiaque normal ou élevé",
+      dx_hc: "Hémorragie compensée (hypovolémie)", dx_hc_c: "Après la perte de sang : PAS ≥ 90 et pression de l'oreillette gauche < {x} mmHg",
+      dx_shh: "Choc hypovolémique", dx_shh_c: "Après la perte de sang : PAS < 90 mmHg",
+    },
+    coh: { sana: "Sain", hipertension: "Hypertension", ic_fe_reducida: "Insuffisance cardiaque à FE réduite",
+      ic_fe_conservada: "Insuffisance cardiaque à FE préservée", ic_derecha: "Insuffisance cardiaque droite",
+      hipertension_pulmonar: "Hypertension pulmonaire", estenosis_aortica: "Rétrécissement aortique", estenosis_mitral: "Rétrécissement mitral",
+      shock_cardiogenico: "Choc cardiogénique", shock_distributivo: "Choc distributif", hemorragia_compensada: "Hémorragie compensée",
+      shock_hemorragico: "Choc hémorragique", hta_icfep: "Hypertension + IC à FE préservée",
+      hta_estenosis_aortica: "Hypertension + rétrécissement aortique", hta_icfer: "Hypertension + IC à FE réduite",
+      ic_biventricular: "Insuffisance cardiaque biventriculaire" },
+    param: { E_es_lvf: "Contractilité du VG", E_es_rvf: "Contractilité du VD", P_0_lvf: "Rigidité diastolique du VG (échelle)",
+      lambda_lvf: "Rigidité diastolique du VG (exponentielle)", R_sys: "Résistance systémique", R_pul: "Résistance pulmonaire",
+      R_av: "Résistance de la valve aortique", R_mt: "Résistance de la valve mitrale", E_es_ao: "Rigidité de l'aorte",
+      E_es_vc: "Rigidité de la veine cave", E_es_pa: "Rigidité de l'artère pulmonaire", period: "Durée du battement au repos" },
+    med: {
+      ninguno: { nombre: "Aucun" },
+      ieca: { nombre: "IEC / ARA II", corto: "IEC/ARA II", nota: "Vasodilatateur. Chez un hypertendu à 154/97, baisse d'environ 9/5 mmHg (Law 2003)." },
+      calcio: { nombre: "Inhibiteur calcique", nota: "Vasodilatateur. Même efficacité moyenne que les IEC (Law 2003)." },
+      diuretico: { nombre: "Diurétique (thiazidique)", nota: "Effet au bout de quelques semaines : baisse de la résistance périphérique (Sica 2004). La perte de liquide des premiers jours n'est pas modélisée." },
+      betabloqueante: { nombre: "Bêtabloquant", nota: "FC −10 bpm, moins de contractilité et de débit (−20 %), plus de résistance." },
+      dobutamina: { nombre: "Dobutamine (perfusion)", nota: "Inotrope pour l'IC grave ou le choc cardiogénique (Beregovich 1975 : débit × 1,7)." },
+    },
+    grupo: { vi: "Ventricule gauche", vd: "Ventricule droit", vasos: "Vaisseaux", valvulas: "Valves", volritmo: "Volume et rythme" },
+    desliz: {
+      edad: ["Âge", "Calibré sur Framingham entre 30 et 80 ans (en dehors de cette plage, la valeur extrême est conservée)"],
+      altura: ["Taille"], peso: ["Poids"],
+      E_es_lvf: ["Contractilité", "Basse dans l'insuffisance cardiaque à FE réduite et dans le choc cardiogénique"],
+      lambda_lvf: ["Rigidité au remplissage", "Élevée dans l'IC à FE préservée (ventricule rigide)"],
+      E_es_rvf: ["Contractilité", "Basse dans l'insuffisance cardiaque droite"],
+      R_sys: ["Résistance systémique", "Élevée dans l'hypertension ; basse dans le choc distributif. S'ajoute à l'effet de l'âge"],
+      E_es_ao: ["Rigidité de l'aorte", "Élevée dans l'hypertension. S'ajoute à l'effet de l'âge et du tabac"],
+      R_pul: ["Résistance pulmonaire", "Élevée dans l'hypertension pulmonaire"],
+      R_av: ["Rétrécissement de la valve aortique", "Rétrécissement aortique : modéré à partir de ×3–4, sévère à partir de ×8–10 environ"],
+      R_mt: ["Rétrécissement de la valve mitrale", "Rétrécissement mitral"],
+      vol: ["Sang en plus (rétention de liquide)", "Pour un adulte de référence ; ajusté à la corpulence du patient. L'insuffisance cardiaque retient du liquide"],
+      fc: ["Fréquence cardiaque au repos", "Sans traitement. Moyenne au repos : 71 bpm chez les hommes, 73–76 chez les femmes (NHANES)"],
+    },
+    u: { años: "ans", lpm: "bpm" },
+    imc: { "bajo peso": "insuffisance pondérale", normal: "normal", sobrepeso: "surpoids", obesidad: "obésité" },
+    acerca: `<p><b>Simulateur et base de données.</b> Le résultat principal du projet est une base de données de patients virtuels : des milliers de patients sains et malades déjà simulés et étiquetés (jusqu'à 32 000), pour étudier les maladies cardiovasculaires et pour entraîner et évaluer des algorithmes d'intelligence artificielle. Ce simulateur est la fenêtre sur le modèle qui génère cette base : il simule un patient à la fois, avec les mêmes règles que le générateur, pour voir immédiatement comment la tension, le débit cardiaque ou la fraction d'éjection changent quand on modifie un paramètre. Il sert à comprendre le modèle, à enseigner et à faire des démonstrations ; pour travailler avec de nombreux patients à la fois, on utilise la base de données.</p>
+        <p>Modèle hémodynamique minimal de Smith, Chase, Nokes, Shaw et Wake (2004) : deux ventricules en interaction à travers le septum, péricarde, aorte, veine cave, artère et veine pulmonaires et quatre valves. La version finale de ce projet (v6) ajoute le baroréflexe carotidien d'Ursino (1998), une systole qui raccourcit quand la fréquence augmente, des pressions de remplissage réalistes et un profil pour chaque patient (sexe, âge, corpulence et facteurs de risque de la population espagnole).</p>
+        <ul>
+          <li>Intégration par Runge-Kutta d'ordre 4, pas de 1 ms, dans votre navigateur. Maladies chroniques : 60 s avec le baroréflexe au repos. Hémorragie : 30 s de repos, 40 s de calibration du réflexe et 120 s après la perte de sang. Le choc cardiogénique, qui est aigu, est simulé de la même façon : repos de la personne avant le choc, calibration et 120 s avec la maladie.</li>
+          <li>Validation : 160 patients de la base de données v6 (10 par cohorte, chocs et hémorragies compris) simulés ici donnent les mêmes valeurs qu'OpenCOR (écart maximal de 0,1 mmHg sur la tension et de 0,05 bpm sur la FC).</li>
+          <li>Profil du patient (sections 8.5–8.8 des références du projet) : l'âge modifie la résistance systémique et la rigidité de l'aorte, calibrées pour reproduire la tension selon l'âge de l'étude de Framingham (Franklin 1997) ; le tabac augmente la rigidité aortique de 21 % (Saz-Lara 2021) ; la corpulence (taille, poids et sexe, formule de Nadler) met à l'échelle les volumes, rigidités et résistances de tout le système ; le diabète de type 2 augmente la pression de remplissage de 2,5 mmHg (Zoppini 2018, Nagueh 1997) ; les médicaments reproduisent l'effet moyen observé dans les essais (Law 2003, McAlister 2009, Beregovich 1975).</li>
+          <li>En mode aléatoire, le profil est tiré au sort comme dans la population espagnole, avec l'âge et le sexe propres à chaque maladie : sujets sains et hypertension d'après l'INE 2025 et la prévalence de l'hypertension par âge et par sexe (Di@bet.es) ; les autres, avec l'âge moyen et le % de femmes des registres cliniques (30–79 ans). Taille selon l'année de naissance (écart-type de Carrascosa 2008), IMC calibré sur l'Enquête de santé d'Espagne 2023, tabac (ESdE 2023) et diabète par âge et par sexe (Di@bet.es), plus fréquent en cas de surpoids et d'obésité (odds ratio 1,9 et 4,6).</li>
+          <li>Le débit cardiaque est évalué par l'index cardiaque (débit / surface corporelle), car il dépend de la corpulence du patient. Les seuils relatifs sont ceux des sujets sains de la base de données v6 : centiles des pressions auriculaire et veineuse, et médiane de l'index cardiaque des sujets sains du même sexe (2,8 L/min/m² chez les hommes et 2,5 chez les femmes), car dans le modèle l'index des femmes saines est plus bas.</li>
+          <li>Limites : baroréflexe uniquement carotidien et limité aux premières minutes (la FC augmente moins qu'en clinique) ; pas d'oreillettes ni d'insuffisances valvulaires ; au-delà de 40 % de perte de sang, le modèle s'effondre.</li>
+        </ul>`,
+  },
+
+  en: {
+    nombre: "English", loc: "en-GB",
+    ui: {
+      titulo: "Virtual patient simulator",
+      subtitulo: "Generate a patient or define one yourself, and watch their circulation beat by beat: blood pressure, cardiac output, filling pressures and the left-ventricular pressure-volume loop. It is the window onto the model that generates the project's virtual patient database.",
+      sello: "El Miloud Arab Slimani · Smith 2004 · Ursino 1998 baroreflex · patient profile · final version (v6)",
+      aria_idiomas: "Language", aria_consola: "Patient definition", aria_monitor: "Simulation results",
+      tab_aleatorio: "Random patient", tab_crear: "Create patient", enfermedad: "Disease",
+      chk_criterio: "Repeat until the patient meets the clinical criteria of the disease (as the database generator does)",
+      chk_perfil: "Also draw the profile at random (sex, age, height, weight, smoking, diabetes). Unticked: 45-year-old man, 1.75 m and 70 kg (the model's reference patient)",
+      btn_generar: "Generate patient", perfil_paciente: "Patient profile", sexo: "Sex", hombre: "Man", mujer: "Woman",
+      chk_fumador: "Smoker (aortic stiffness ×1.21)", chk_diabetes: "Type 2 diabetes (stiffer ventricle and slightly more volume)",
+      medicacion: "Medication", situacion: "Situation", reposo: "At rest", hemorragia_aguda: "Acute haemorrhage",
+      sangre_perdida: "Blood lost",
+      ayuda_perdida: "Percentage of the patient's total blood (5.3 L in the reference adult, adjusted to body size). ATLS classes: I &lt; 15%, II 15–30%, III 30–40%, IV &gt; 40%.",
+      chk_reflejo: "Baroreflex active", btn_normal: "Reset to normal values", btn_simular: "Simulate",
+      preparando: "Preparing the model…", paciente: "Patient",
+      fig_persona: "The patient, to scale", fig_circuito: "Their circulation",
+      pie_circuito: "Red: oxygenated blood · blue: deoxygenated. Flow thickness follows cardiac output and the heart beats at the patient's rate. Green dot: normal; amber: outside the normal range; red: severe.",
+      g_presion_t: "Pressures in the left heart", g_presion_s: "last 3 beats · mmHg", ley_aorta: "Aorta", ley_vi: "Left ventricle",
+      g_pv_t: "Pressure-volume loop", g_pv_s: "left ventricle, last beat",
+      g_vol_t: "Left ventricular volume", g_vol_s: "last 3 beats · mL",
+      g_pam_t: "Mean arterial pressure after the haemorrhage", g_pam_s: "beat by beat · mmHg",
+      g_fc_t: "Heart rate after the haemorrhage", g_fc_s: "beat by beat · bpm",
+      dx_t: "Clinical criteria met", dx_s: "the same ones the database generator uses",
+      dx_nota: "For guidance only: simplified criteria (ESC guidelines, ATLS classification) applied to a model. This is not a clinical diagnosis.",
+      param_t: "Patient parameters", param_s: "model value and ratio to the nominal patient",
+      btn_editar: "Edit this patient in “Create patient”", acerca_t: "About the simulator and the model",
+      pie: "Internship project by El Miloud Arab Slimani (ILIS, Université de Lille) at the DaSCI institute, University of Granada, 2026. Synthetic data: they do not correspond to real people. A teaching and research tool: not for diagnosing or treating patients.",
+      anios: "{e} years", fumador_H: "smoker", fumador_M: "smoker", Fumador_H: "Smoker", Fumador_M: "Smoker",
+      diabetes2: "type 2 diabetes", Diabetes2: "Type 2 diabetes", imc: "BMI",
+      alto: "▲ High", bajo: "▼ Low", normal: "● Normal", ref_normal: "Normal: {r}",
+      vs_antes: "{d} {u} vs. before", antes_pa: "before {s}/{d}", media_menor: "mean < 20",
+      t_pa: "Blood pressure", t_fc: "Heart rate", t_gc: "Cardiac output", t_ic: "Cardiac index",
+      t_fe: "Ejection fraction", t_pvc: "Central venous pressure", t_pai: "Left atrium", t_pap: "Pulmonary artery",
+      t_edv: "End-diastolic volume",
+      s_aorta: "Aorta", s_vi: "Left ventricle", s_volvi: "LV volume", s_pv: "PV loop", s_pam: "MAP", s_fc: "HR",
+      x_tiempo: "time (s)", x_volumen: "volume (mL)", x_tras: "seconds after the haemorrhage", ref_antes: "before: {x}",
+      a_presion: "Aortic and ventricular pressure", a_volumen: "Left ventricular volume", a_pv: "Pressure-volume loop",
+      a_pam: "MAP after the haemorrhage", a_fc: "HR after the haemorrhage",
+      edemas: "oedema", persona_aria: "{s}, {e} years old, {a} cm and {p} kg, to scale", edad_sexo: "{s}, {e} years old",
+      sig_perdida: "Has lost {x}% of their blood", sig_shock: "Pale, cold skin: low blood pressure (SBP {x} mmHg)",
+      sig_edema: "Swollen legs (oedema): high venous pressure ({x} mmHg)",
+      sig_congestion: "Short of breath: the lungs become congested (left atrium {x} mmHg)",
+      sig_hta: "Severe hypertension ({x}/{y} mmHg): may cause headache", sig_taqui: "Tachycardia: the heart beats fast ({x} bpm)",
+      sin_factores: "No smoking, diabetes or medication", que_notaria: "What the patient would notice",
+      signos_nota: "Typical signs for these values; the figure is an illustration.",
+      c_aria: "Diagram of the circulation with the patient's blood pressure, pressures and cardiac output",
+      c_pulmones: "Lungs", c_congestion: "congestion", c_cuerpo: "Rest of the body", c_ic: "CI", c_fin: "Size at the end of contraction",
+      c_vd: "RV", c_vi: "LV", c_fe: "EF", c_estenosis: "stenosis {x} mmHg", c_aorta: "Aorta", c_pam: "mmHg · MAP {x}",
+      c_vc: "Vena cava", c_pvc: "mmHg (CVP)", c_ap: "Pulm. artery", c_ai: "Left atrium", c_lpm: "bpm", c_gc: "Cardiac output",
+      dx_ninguno_sano: "None: values of a healthy person", dx_sano_txt: "Blood pressure, EF and cardiac output within normal limits.",
+      dx_ninguno: "None of the disease criteria",
+      dx_ninguno_txt: "Some values are outside the normal range, but the patient does not fully meet the criteria of any disease.",
+      th_param: "Parameter", th_valor: "Value", th_unidad: "Unit", th_vs: "vs. nominal", th_perfil: "Profile", th_finales: "Final model parameters",
+      f_edad: "Age → systemic resistance · aortic stiffness", f_tabaco: "includes smoking ×{x}", f_sc: "Body surface area",
+      f_tamano: "System size (s)", f_tamano_txt: "volumes ×s, stiffnesses and resistances ÷s", f_sangre: "Total blood in the model",
+      f_activa: "Active blood (stressed volume)", f_diab: "Diabetes → filling stiffness", f_diab_vol: "+{x} mL of volume",
+      f_med: "Medication", f_perdida: "Blood lost", f_del_total: "{x}% of the total",
+      sim_intento: "Simulating patient… (attempt {n})", meta_1: "random patient · 1 attempt · {s} s",
+      meta_n: "random patient · {n} attempts · {s} s",
+      no_encontrado: "No patient meeting the criteria was found in 25 attempts; the last one is shown.",
+      fin_hem: "{x}% haemorrhage simulated: rest, reflex calibration and 2 minutes later.",
+      fin_agudo: "Acute shock simulated: rest before the shock, reflex calibration and 2 minutes later.",
+      fin_cronico: "Simulation complete: 60 s, values from the last 5 beats.", fallo: "The simulation failed: {e}",
+      sim_hem: "Simulating: rest, reflex calibration and haemorrhage…", sim_60: "Simulating 60 s…",
+      creado: "Created patient", creado_hem: "Created patient · {x}% haemorrhage", sin_reflejo: " without baroreflex",
+      meta_calculo: "{s} s of computation",
+      aviso_inestable: "Warning: the patient does not reach a stable steady state (blood pressure changes from beat to beat).",
+      completada: "Simulation complete.",
+      resumen: "BMI <b>{imc}</b> ({cat}) · surface area {sc} m² · size ×{s}<br>Due to age{tab}: resistance ×{fr}, aortic stiffness ×{fe}",
+      resumen_tabaco: " and smoking", out_perdida: "{p}% · {ml} mL",
+      patologia: "Disease: {x}. ", n_perdida: "loss of {a}–{b}% of the blood, with baroreflex",
+      n_liquido: "{a}–{b} mL of retained fluid", n_vd: "right ventricle affected in 1 in 3 patients",
+      n_agudo: "acute shock, with baroreflex", n_fc: "baseline heart rate +{n} bpm",
+      n_pai: "stable HF: patients with a wedge pressure > {n} mmHg are discarded",
+      n_variacion: "Each person varies by ±20% around the normal values.",
+      copiado: "Patient copied. Change the values and press “Simulate”. (Parameters without a slider keep their normal values.)",
+      sim_nominal: "Simulating the nominal patient…", nominal: "Nominal patient (healthy)", meta_nominal: "normal model values · {s} s",
+      listo: "Ready. Generate a random patient or create one.", no_inicia: "The model could not be started: {e}",
+      dx_hta: "Arterial hypertension", dx_grado: "grade {n}", dx_hta_c: "SBP ≥ 140 or DBP ≥ 90 mmHg",
+      dx_icfer: "HF with reduced ejection fraction", dx_icfer_c: "EF ≤ 40% with SBP ≥ 90",
+      dx_icfep: "HF with preserved ejection fraction", dx_icfep_c: "EF ≥ 50% and left atrial pressure > {x} mmHg (p95 of healthy patients)",
+      dx_icd: "Right heart failure", dx_icd_c: "CVP > {x} mmHg and cardiac index < {y} L/min/m² (median of healthy patients of the same sex)",
+      dx_htp: "Pulmonary hypertension", dx_htp_c: "Mean pulmonary artery pressure > 20 mmHg",
+      dx_ea: "Aortic stenosis", dx_grave: "severe", dx_moderada: "moderate", dx_ea_c: "Mean aortic gradient ≥ 20 mmHg (severe ≥ 40)",
+      dx_em: "Mitral stenosis", dx_em_c: "Mean mitral gradient ≥ 5 mmHg and high atrial pressure",
+      dx_shc: "Cardiogenic shock", dx_shc_c: "SBP < 90, EF ≤ 40%, cardiac index < {x} L/min/m² and high filling pressures",
+      dx_shd: "Distributive shock", dx_shd_c: "MAP < 65 mmHg with normal or high cardiac index",
+      dx_hc: "Compensated haemorrhage (hypovolaemia)", dx_hc_c: "After blood loss: SBP ≥ 90 and left atrial pressure < {x} mmHg",
+      dx_shh: "Hypovolaemic shock", dx_shh_c: "After blood loss: SBP < 90 mmHg",
+    },
+    coh: { sana: "Healthy", hipertension: "Hypertension", ic_fe_reducida: "Heart failure with reduced EF",
+      ic_fe_conservada: "Heart failure with preserved EF", ic_derecha: "Right heart failure",
+      hipertension_pulmonar: "Pulmonary hypertension", estenosis_aortica: "Aortic stenosis", estenosis_mitral: "Mitral stenosis",
+      shock_cardiogenico: "Cardiogenic shock", shock_distributivo: "Distributive shock", hemorragia_compensada: "Compensated haemorrhage",
+      shock_hemorragico: "Haemorrhagic shock", hta_icfep: "Hypertension + HF with preserved EF",
+      hta_estenosis_aortica: "Hypertension + aortic stenosis", hta_icfer: "Hypertension + HF with reduced EF",
+      ic_biventricular: "Biventricular heart failure" },
+    param: { E_es_lvf: "LV contractility", E_es_rvf: "RV contractility", P_0_lvf: "LV diastolic stiffness (scale)",
+      lambda_lvf: "LV diastolic stiffness (exponential)", R_sys: "Systemic resistance", R_pul: "Pulmonary resistance",
+      R_av: "Aortic valve resistance", R_mt: "Mitral valve resistance", E_es_ao: "Aortic stiffness",
+      E_es_vc: "Vena cava stiffness", E_es_pa: "Pulmonary artery stiffness", period: "Resting beat duration" },
+    med: {
+      ninguno: { nombre: "None" },
+      ieca: { nombre: "ACE inhibitor / ARB", corto: "ACEi/ARB", nota: "Vasodilator. In a hypertensive patient at 154/97 it lowers blood pressure by ≈ 9/5 mmHg (Law 2003)." },
+      calcio: { nombre: "Calcium channel blocker", nota: "Vasodilator. Same average efficacy as ACE inhibitors (Law 2003)." },
+      diuretico: { nombre: "Diuretic (thiazide)", nota: "Effect after a few weeks: lowers peripheral resistance (Sica 2004). The fluid loss of the first days is not modelled." },
+      betabloqueante: { nombre: "Beta blocker", nota: "HR −10 bpm, lower contractility and output (−20%), higher resistance." },
+      dobutamina: { nombre: "Dobutamine (infusion)", nota: "Inotrope for severe HF or cardiogenic shock (Beregovich 1975: output × 1.7)." },
+    },
+    grupo: { vi: "Left ventricle", vd: "Right ventricle", vasos: "Vessels", valvulas: "Valves", volritmo: "Volume and rate" },
+    desliz: {
+      edad: ["Age", "Calibrated with Framingham between 30 and 80 years (outside that range the end value is kept)"],
+      altura: ["Height"], peso: ["Weight"],
+      E_es_lvf: ["Contractility", "Low in heart failure with reduced EF and in cardiogenic shock"],
+      lambda_lvf: ["Filling stiffness", "High in HF with preserved EF (stiff ventricle)"],
+      E_es_rvf: ["Contractility", "Low in right heart failure"],
+      R_sys: ["Systemic resistance", "High in hypertension; low in distributive shock. Adds to the effect of age"],
+      E_es_ao: ["Aortic stiffness", "High in hypertension. Adds to the effect of age and smoking"],
+      R_pul: ["Pulmonary resistance", "High in pulmonary hypertension"],
+      R_av: ["Aortic valve narrowing", "Aortic stenosis: moderate from about ×3–4, severe from about ×8–10"],
+      R_mt: ["Mitral valve narrowing", "Mitral stenosis"],
+      vol: ["Extra blood (fluid retention)", "For a reference adult; adjusted to the patient's size. Heart failure retains fluid"],
+      fc: ["Resting heart rate", "Without medication. Resting average: 71 bpm in men, 73–76 in women (NHANES)"],
+    },
+    u: { años: "years", lpm: "bpm" },
+    imc: { "bajo peso": "underweight", normal: "normal", sobrepeso: "overweight", obesidad: "obesity" },
+    acerca: `<p><b>Simulator and database.</b> The main result of the project is a database of virtual patients: thousands of healthy and diseased patients, already simulated and labelled (up to 32,000), to study cardiovascular diseases and to train and evaluate artificial-intelligence algorithms. This simulator is the window onto the model that generates that database: it simulates one patient at a time, with the same rules as the generator, so you can see straight away how blood pressure, cardiac output or ejection fraction change when a parameter changes. It is meant for understanding the model, teaching and demonstrations; to work with many patients at once, use the database.</p>
+        <p>Minimal haemodynamic model of Smith, Chase, Nokes, Shaw and Wake (2004): two ventricles interacting through the septum, pericardium, aorta, vena cava, pulmonary artery and vein, and four valves. The final version of this project (v6) adds the carotid baroreflex of Ursino (1998), a systole that shortens as heart rate rises, realistic filling pressures and a profile for each patient (sex, age, body size and risk factors from the Spanish population).</p>
+        <ul>
+          <li>Fourth-order Runge-Kutta integration with a 1 ms step, in your browser. Chronic diseases: 60 s with the baroreflex at rest. Haemorrhage: 30 s at rest, 40 s of reflex calibration and 120 s after the blood loss. Cardiogenic shock, which is acute, is simulated the same way: the person at rest before the shock, calibration and 120 s with the disease.</li>
+          <li>Validation: 160 patients from the v6 database (10 per cohort, including shocks and haemorrhages) simulated here give the same values as OpenCOR (maximum difference of 0.1 mmHg in blood pressure and 0.05 bpm in heart rate).</li>
+          <li>Patient profile (sections 8.5–8.8 of the project references): age changes systemic resistance and aortic stiffness, calibrated to reproduce blood pressure by age from the Framingham study (Franklin 1997); smoking raises aortic stiffness by 21% (Saz-Lara 2021); body size (height, weight and sex, Nadler formula) scales volumes, stiffnesses and resistances across the whole system; type 2 diabetes raises filling pressure by 2.5 mmHg (Zoppini 2018, Nagueh 1997); medications reproduce the average effect seen in trials (Law 2003, McAlister 2009, Beregovich 1975).</li>
+          <li>In random mode, the profile is drawn as in the Spanish population, with the age and sex typical of each disease: healthy and hypertension according to INE 2025 and the prevalence of hypertension by age and sex (Di@bet.es); the rest with the mean age and percentage of women from clinical registries (30–79 years). Height by year of birth (standard deviation from Carrascosa 2008), BMI calibrated with the 2023 Spanish Health Survey, smoking (ESdE 2023) and diabetes by age and sex (Di@bet.es), more frequent with overweight and obesity (odds ratios 1.9 and 4.6).</li>
+          <li>Cardiac output is assessed as cardiac index (output / body surface area), because it depends on the patient's size. Relative thresholds are those of the healthy patients in the v6 database: percentiles of atrial and venous pressure, and the median cardiac index of healthy patients of the same sex (2.8 L/min/m² in men and 2.5 in women), because in the model healthy women have a lower index.</li>
+          <li>Limitations: carotid baroreflex only, covering the first few minutes (heart rate rises less than in clinical practice); no atria or valve regurgitation; with blood losses ≥ 40% the model collapses.</li>
+        </ul>`,
+  },
+};
+function comprobarTextos() {   // claves que faltan en algún idioma
+  const faltan = [], es = I18N.es;
+  for (const [id, L] of Object.entries(I18N)) for (const sec of ["ui", "coh", "param", "med", "grupo", "desliz", "u", "imc"])
+    for (const k of Object.keys(es[sec])) if (L[sec][k] == null) faltan.push(`${id}.${sec}.${k}`);
+  return faltan;
+}
+</script>
+<script>
 (function () {
   "use strict";
   // ------------------------------------------------------------------ el modelo también en esta página (para leer sus valores por defecto)
@@ -729,11 +1162,6 @@ self.onmessage = function (ev) {
   const NOMINAL = { E_es_lvf: 2.8798, E_es_rvf: 0.585, P_0_lvf: 0.3609, lambda_lvf: 0.033, R_sys: 1.034455,
     R_pul: 0.0776, R_av: 0.018, R_mt: 0.0158, E_es_ao: 0.6913, E_es_vc: 0.00944, E_es_pa: 0.369, period: 0.75 };
   const BASE = ["E_es_lvf", "E_es_rvf", "P_0_lvf", "lambda_lvf", "R_sys", "R_pul", "R_av", "R_mt", "E_es_ao", "E_es_vc", "E_es_pa"];
-  const NOMBRE_PARAM = {
-    E_es_lvf: "Contractilidad del VI", E_es_rvf: "Contractilidad del VD", P_0_lvf: "Rigidez diastólica del VI (escala)",
-    lambda_lvf: "Rigidez diastólica del VI (exponencial)", R_sys: "Resistencia sistémica", R_pul: "Resistencia pulmonar",
-    R_av: "Resistencia de la válvula aórtica", R_mt: "Resistencia de la válvula mitral", E_es_ao: "Rigidez de la aorta",
-    E_es_vc: "Rigidez de la vena cava", E_es_pa: "Rigidez de la arteria pulmonar", period: "Duración del latido en reposo" };
   const UNIDAD_PARAM = { E_es_lvf: "mmHg/mL", E_es_rvf: "mmHg/mL", P_0_lvf: "mmHg", lambda_lvf: "1/mL", R_sys: "mmHg·s/mL",
     R_pul: "mmHg·s/mL", R_av: "mmHg·s/mL", R_mt: "mmHg·s/mL", E_es_ao: "mmHg/mL", E_es_vc: "mmHg/mL", E_es_pa: "mmHg/mL", period: "s" };
   // umbrales de los sanos de la base v6 realista (datos/cohortes_v6_realista_umbrales.csv, 12/11/2026)
@@ -755,13 +1183,13 @@ self.onmessage = function (ev) {
     "L_mt", "L_av", "L_tc", "L_pv"];
   const MULTIPLICAR_S = ["V_0_pcd", "V_d_spt", "V_0_spt"];
   const REFLEJO_S = ["Vusv_0", "Vuev_0", "G_Vusv", "G_Vuev"];
-  const MEDICAMENTOS = {
-    ninguno: { nombre: "Ninguna", f: {} },
-    ieca: { nombre: "IECA / ARA-II", corto: "IECA/ARA-II", f: { R_sys: 0.907, E_es_ao: 0.910 }, nota: "Vasodilatador. En un hipertenso de 154/97 baja ≈ 9/5 mmHg (Law 2003)." },
-    calcio: { nombre: "Calcioantagonista", f: { R_sys: 0.907, E_es_ao: 0.910 }, nota: "Vasodilatador. Misma eficacia media que los IECA (Law 2003)." },
-    diuretico: { nombre: "Diurético (tiazida)", f: { R_sys: 0.907, E_es_ao: 0.910 }, nota: "Efecto a las semanas: baja la resistencia periférica (Sica 2004). La pérdida de líquido de los primeros días no se modela." },
-    betabloqueante: { nombre: "Betabloqueante", f: { R_sys: 1.177, E_es_lvf: 0.847, E_es_rvf: 0.847 }, fc: -10, nota: "FC −10 lpm, menos contractilidad y gasto (−20 %), más resistencia." },
-    dobutamina: { nombre: "Dobutamina (perfusión)", f: { E_es_lvf: 1.525, E_es_rvf: 1.525, R_sys: 0.561 }, fcFactor: 1.174, nota: "Inótropo para la IC grave o el shock cardiogénico (Beregovich 1975: gasto × 1,7)." },
+  const MEDICAMENTOS = {   // nombre y nota de cada uno: I18N[idioma].med
+    ninguno: { f: {} },
+    ieca: { f: { R_sys: 0.907, E_es_ao: 0.910 } },
+    calcio: { f: { R_sys: 0.907, E_es_ao: 0.910 } },
+    diuretico: { f: { R_sys: 0.907, E_es_ao: 0.910 } },
+    betabloqueante: { f: { R_sys: 1.177, E_es_lvf: 0.847, E_es_rvf: 0.847 }, fc: -10 },
+    dobutamina: { f: { E_es_lvf: 1.525, E_es_rvf: 1.525, R_sys: 0.561 }, fcFactor: 1.174 },
   };
   const PERFIL_REF = { sexo: "H", edad: 45, altura: 1.75, peso: 70, fumador: false, diabetes: false };
 
@@ -806,53 +1234,70 @@ self.onmessage = function (ev) {
   // 25/11/2026 (referencias, 8.19): paiMax = en la IC estable se descartan los pacientes con enclavamiento > 35 mmHg
   const aceptable = (c, v) => c.ok(v) && !(c.paiMax && v.PAI_mmHg > c.paiMax);
   const COHORTES = [
-    { id: "sana", nombre: "Sano", pat: {}, vol: [0, 0, 0], ok: v => v.PAS_mmHg >= 90 && v.PAS_mmHg < 140 && v.PAD_mmHg >= 60 && v.PAD_mmHg < 90 && v.FE_pct >= 50 && v.IC_Lmin_m2 >= 2.0 && v.IC_Lmin_m2 <= 4.5 },
-    { id: "hipertension", nombre: "Hipertensión", pat: { R_sys: [1.15, 1.8], E_es_ao: [1.0, 1.5] }, vol: [0, 0, 0], ok: v => v.PAS_mmHg >= 140 || v.PAD_mmHg >= 90 },
-    { id: "ic_fe_reducida", nombre: "Insuficiencia cardíaca con FE reducida", pat: { E_es_lvf: [0.3, 0.5], R_sys: [1.0, 1.3] }, grav: ["E_es_lvf", "min"], vol: [900, 1300, 400], vd: true, paiMax: 35, ok: v => v.FE_pct <= 40 && v.PAS_mmHg >= 90 },
-    { id: "ic_fe_conservada", nombre: "Insuficiencia cardíaca con FE conservada", pat: { lambda_lvf: [1.3, 2.0], P_0_lvf: [1.0, 2.0], R_sys: [1.1, 1.4], E_es_ao: [1.0, 1.4] }, grav: ["lambda_lvf", "max"], vol: [900, 1300, 800], vd: true, paiMax: 35, ok: v => v.FE_pct >= 50 && v.PAI_mmHg > U.PAI_p95 && v.PAS_mmHg >= 90 },
-    { id: "ic_derecha", nombre: "Insuficiencia cardíaca derecha", pat: { E_es_rvf: [0.3, 0.6] }, vol: [100, 500, 0], ok: v => v.PVC_mmHg > U.PVC_p95 && v.IC_Lmin_m2 < icMed(v) },
-    { id: "hipertension_pulmonar", nombre: "Hipertensión pulmonar", pat: { R_pul: [2.0, 4.0] }, vol: [0, 0, 0], ok: v => v.PAPm_mmHg > 20 },
-    { id: "estenosis_aortica", nombre: "Estenosis aórtica", pat: { R_av: [3.0, 15.0], E_es_lvf: [1.0, 1.3], lambda_lvf: [1.0, 1.4] }, vol: [0, 0, 0], ok: v => v.Grad_Ao_medio_mmHg >= 20 },
-    { id: "estenosis_mitral", nombre: "Estenosis mitral", pat: { R_mt: [2.0, 5.0] }, vol: [300, 900, 0], ok: v => v.Grad_Mi_medio_mmHg >= 5 && v.PAI_mmHg > U.PAI_p95 },
-    { id: "shock_cardiogenico", nombre: "Shock cardiogénico", pat: { E_es_lvf: [0.22, 0.4], R_sys: [1.0, 1.3] }, grav: ["E_es_lvf", "min"], vol: [500, 900, 600], vd: true, agudo: true, ok: v => v.PAS_mmHg < 90 && v.FE_pct <= 40 && v.IC_Lmin_m2 < 2.2 && v.PAI_mmHg > U.PAI_p95 },
-    { id: "shock_distributivo", nombre: "Shock distributivo", pat: { R_sys: [0.32, 0.5] }, vol: [0, 0, 0], fcExtra: 25, ok: v => v.PAM_mmHg < 65 && v.IC_Lmin_m2 >= icMed(v) },
-    { id: "hemorragia_compensada", nombre: "Hemorragia compensada", pat: {}, vol: [0, 0, 0], perdida: [0.10, 0.25], ok: v => v.PAS_mmHg >= 90 && v.PAI_mmHg < U.PAI_p5 },
-    { id: "shock_hemorragico", nombre: "Shock hemorrágico", pat: {}, vol: [0, 0, 0], perdida: [0.28, 0.36], ok: v => v.PAS_mmHg < 90 },
-    { id: "hta_icfep", nombre: "Hipertensión + IC con FE conservada", pat: { R_sys: [1.3, 1.8], E_es_ao: [1.0, 1.5], lambda_lvf: [1.3, 2.0], P_0_lvf: [1.0, 2.0], E_es_lvf: [1.0, 1.3] }, grav: ["lambda_lvf", "max"], vol: [1100, 1500, 800], vd: true, paiMax: 35, ok: v => (v.PAS_mmHg >= 140 || v.PAD_mmHg >= 90) && v.FE_pct >= 50 && v.PAI_mmHg > U.PAI_p95 && v.PAS_mmHg >= 90 },
-    { id: "hta_estenosis_aortica", nombre: "Hipertensión + estenosis aórtica", pat: { R_sys: [1.3, 1.8], E_es_ao: [1.0, 1.5], R_av: [3.0, 15.0], E_es_lvf: [1.0, 1.3], lambda_lvf: [1.0, 1.4] }, vol: [0, 0, 0], ok: v => (v.PAS_mmHg >= 140 || v.PAD_mmHg >= 90) && v.Grad_Ao_medio_mmHg >= 20 },
-    { id: "hta_icfer", nombre: "Hipertensión + IC con FE reducida", pat: { R_sys: [1.8, 2.6], E_es_ao: [1.0, 1.5], E_es_lvf: [0.3, 0.5] }, grav: ["E_es_lvf", "min"], vol: [1100, 1500, 400], vd: true, paiMax: 35, ok: v => (v.PAS_mmHg >= 140 || v.PAD_mmHg >= 90) && v.FE_pct <= 40 && v.PAS_mmHg >= 90 },
-    { id: "ic_biventricular", nombre: "Insuficiencia cardíaca biventricular", pat: { E_es_lvf: [0.3, 0.5], E_es_rvf: [0.3, 0.6], R_sys: [1.1, 1.5] }, grav: ["E_es_lvf", "min"], vol: [500, 900, 400], paiMax: 35, ok: v => v.FE_pct <= 40 && v.PAS_mmHg >= 90 && v.PVC_mmHg > U.PVC_p95 && v.IC_Lmin_m2 < icMed(v) },
+    { id: "sana", pat: {}, vol: [0, 0, 0], ok: v => v.PAS_mmHg >= 90 && v.PAS_mmHg < 140 && v.PAD_mmHg >= 60 && v.PAD_mmHg < 90 && v.FE_pct >= 50 && v.IC_Lmin_m2 >= 2.0 && v.IC_Lmin_m2 <= 4.5 },
+    { id: "hipertension", pat: { R_sys: [1.15, 1.8], E_es_ao: [1.0, 1.5] }, vol: [0, 0, 0], ok: v => v.PAS_mmHg >= 140 || v.PAD_mmHg >= 90 },
+    { id: "ic_fe_reducida", pat: { E_es_lvf: [0.3, 0.5], R_sys: [1.0, 1.3] }, grav: ["E_es_lvf", "min"], vol: [900, 1300, 400], vd: true, paiMax: 35, ok: v => v.FE_pct <= 40 && v.PAS_mmHg >= 90 },
+    { id: "ic_fe_conservada", pat: { lambda_lvf: [1.3, 2.0], P_0_lvf: [1.0, 2.0], R_sys: [1.1, 1.4], E_es_ao: [1.0, 1.4] }, grav: ["lambda_lvf", "max"], vol: [900, 1300, 800], vd: true, paiMax: 35, ok: v => v.FE_pct >= 50 && v.PAI_mmHg > U.PAI_p95 && v.PAS_mmHg >= 90 },
+    { id: "ic_derecha", pat: { E_es_rvf: [0.3, 0.6] }, vol: [100, 500, 0], ok: v => v.PVC_mmHg > U.PVC_p95 && v.IC_Lmin_m2 < icMed(v) },
+    { id: "hipertension_pulmonar", pat: { R_pul: [2.0, 4.0] }, vol: [0, 0, 0], ok: v => v.PAPm_mmHg > 20 },
+    { id: "estenosis_aortica", pat: { R_av: [3.0, 15.0], E_es_lvf: [1.0, 1.3], lambda_lvf: [1.0, 1.4] }, vol: [0, 0, 0], ok: v => v.Grad_Ao_medio_mmHg >= 20 },
+    { id: "estenosis_mitral", pat: { R_mt: [2.0, 5.0] }, vol: [300, 900, 0], ok: v => v.Grad_Mi_medio_mmHg >= 5 && v.PAI_mmHg > U.PAI_p95 },
+    { id: "shock_cardiogenico", pat: { E_es_lvf: [0.22, 0.4], R_sys: [1.0, 1.3] }, grav: ["E_es_lvf", "min"], vol: [500, 900, 600], vd: true, agudo: true, ok: v => v.PAS_mmHg < 90 && v.FE_pct <= 40 && v.IC_Lmin_m2 < 2.2 && v.PAI_mmHg > U.PAI_p95 },
+    { id: "shock_distributivo", pat: { R_sys: [0.32, 0.5] }, vol: [0, 0, 0], fcExtra: 25, ok: v => v.PAM_mmHg < 65 && v.IC_Lmin_m2 >= icMed(v) },
+    { id: "hemorragia_compensada", pat: {}, vol: [0, 0, 0], perdida: [0.10, 0.25], ok: v => v.PAS_mmHg >= 90 && v.PAI_mmHg < U.PAI_p5 },
+    { id: "shock_hemorragico", pat: {}, vol: [0, 0, 0], perdida: [0.28, 0.36], ok: v => v.PAS_mmHg < 90 },
+    { id: "hta_icfep", pat: { R_sys: [1.3, 1.8], E_es_ao: [1.0, 1.5], lambda_lvf: [1.3, 2.0], P_0_lvf: [1.0, 2.0], E_es_lvf: [1.0, 1.3] }, grav: ["lambda_lvf", "max"], vol: [1100, 1500, 800], vd: true, paiMax: 35, ok: v => (v.PAS_mmHg >= 140 || v.PAD_mmHg >= 90) && v.FE_pct >= 50 && v.PAI_mmHg > U.PAI_p95 && v.PAS_mmHg >= 90 },
+    { id: "hta_estenosis_aortica", pat: { R_sys: [1.3, 1.8], E_es_ao: [1.0, 1.5], R_av: [3.0, 15.0], E_es_lvf: [1.0, 1.3], lambda_lvf: [1.0, 1.4] }, vol: [0, 0, 0], ok: v => (v.PAS_mmHg >= 140 || v.PAD_mmHg >= 90) && v.Grad_Ao_medio_mmHg >= 20 },
+    { id: "hta_icfer", pat: { R_sys: [1.8, 2.6], E_es_ao: [1.0, 1.5], E_es_lvf: [0.3, 0.5] }, grav: ["E_es_lvf", "min"], vol: [1100, 1500, 400], vd: true, paiMax: 35, ok: v => (v.PAS_mmHg >= 140 || v.PAD_mmHg >= 90) && v.FE_pct <= 40 && v.PAS_mmHg >= 90 },
+    { id: "ic_biventricular", pat: { E_es_lvf: [0.3, 0.5], E_es_rvf: [0.3, 0.6], R_sys: [1.1, 1.5] }, grav: ["E_es_lvf", "min"], vol: [500, 900, 400], paiMax: 35, ok: v => v.FE_pct <= 40 && v.PAS_mmHg >= 90 && v.PVC_mmHg > U.PVC_p95 && v.IC_Lmin_m2 < icMed(v) },
   ];
 
-  // deslizadores del modo "Crear paciente"
+  // deslizadores del modo "Crear paciente" (nombre y ayuda: I18N[idioma].desliz; grupo: I18N[idioma].grupo)
   const DESLIZ_PERFIL = [
-    { k: "edad", t: "Edad", min: 20, max: 90, paso: 1, unidad: "años", ayuda: "Calibrada con Framingham entre 30 y 80 años (fuera de ese rango se mantiene el extremo)" },
-    { k: "altura", t: "Altura", min: 145, max: 205, paso: 1, unidad: "cm" },
-    { k: "peso", t: "Peso", min: 40, max: 150, paso: 1, unidad: "kg" },
+    { k: "edad", min: 20, max: 90, paso: 1, unidad: "años" },
+    { k: "altura", min: 145, max: 205, paso: 1, unidad: "cm" },
+    { k: "peso", min: 40, max: 150, paso: 1, unidad: "kg" },
   ];
   const DESLIZ = [
-    { g: "Ventrículo izquierdo", k: "E_es_lvf", t: "Contractilidad", min: 0.1, max: 1.6, paso: 0.01, ayuda: "Baja en la insuficiencia cardíaca con FE reducida y en el shock cardiogénico" },
-    { g: "Ventrículo izquierdo", k: "lambda_lvf", t: "Rigidez en el llenado", min: 0.7, max: 2.4, paso: 0.01, ayuda: "Alta en la IC con FE conservada (ventrículo rígido)" },
-    { g: "Ventrículo derecho", k: "E_es_rvf", t: "Contractilidad", min: 0.2, max: 1.6, paso: 0.01, ayuda: "Baja en la insuficiencia cardíaca derecha" },
-    { g: "Vasos", k: "R_sys", t: "Resistencia sistémica", min: 0.3, max: 2.8, paso: 0.01, ayuda: "Alta en la hipertensión; baja en el shock distributivo. Se suma al efecto de la edad" },
-    { g: "Vasos", k: "E_es_ao", t: "Rigidez de la aorta", min: 0.6, max: 1.8, paso: 0.01, ayuda: "Alta en la hipertensión. Se suma al efecto de la edad y del tabaco" },
-    { g: "Vasos", k: "R_pul", t: "Resistencia pulmonar", min: 0.5, max: 4.5, paso: 0.01, ayuda: "Alta en la hipertensión pulmonar" },
-    { g: "Válvulas", k: "R_av", t: "Estrechez de la válvula aórtica", min: 1, max: 20, paso: 0.1, ayuda: "Estenosis aórtica: moderada desde ×3–4, grave desde ×8–10 aprox." },
-    { g: "Válvulas", k: "R_mt", t: "Estrechez de la válvula mitral", min: 1, max: 6, paso: 0.05, ayuda: "Estenosis mitral" },
-    { g: "Volumen y ritmo", k: "vol", t: "Sangre extra (retención de líquido)", min: -300, max: 1500, paso: 10, unidad: "mL", ayuda: "Para un adulto de referencia; se ajusta al tamaño del paciente. La insuficiencia cardíaca retiene líquido" },
-    { g: "Volumen y ritmo", k: "fc", t: "Frecuencia cardíaca en reposo", min: 60, max: 95, paso: 1, unidad: "lpm", ayuda: "Sin medicación. Media en reposo: 71 lpm hombres, 73–76 mujeres (NHANES)" },
+    { g: "vi", k: "E_es_lvf", min: 0.1, max: 1.6, paso: 0.01 },
+    { g: "vi", k: "lambda_lvf", min: 0.7, max: 2.4, paso: 0.01 },
+    { g: "vd", k: "E_es_rvf", min: 0.2, max: 1.6, paso: 0.01 },
+    { g: "vasos", k: "R_sys", min: 0.3, max: 2.8, paso: 0.01 },
+    { g: "vasos", k: "E_es_ao", min: 0.6, max: 1.8, paso: 0.01 },
+    { g: "vasos", k: "R_pul", min: 0.5, max: 4.5, paso: 0.01 },
+    { g: "valvulas", k: "R_av", min: 1, max: 20, paso: 0.1 },
+    { g: "valvulas", k: "R_mt", min: 1, max: 6, paso: 0.05 },
+    { g: "volritmo", k: "vol", min: -300, max: 1500, paso: 10, unidad: "mL" },
+    { g: "volritmo", k: "fc", min: 60, max: 95, paso: 1, unidad: "lpm" },
   ];
 
   // ------------------------------------------------------------------ utilidades
   const $ = id => document.getElementById(id);
-  const fmt = (x, d = 1) => (x == null || !isFinite(x)) ? "—" : x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+  // idioma: ?lang=es|fr|en en la dirección, si no el último elegido, si no español
+  let IDIOMA = "es";
+  const LG = () => I18N[IDIOMA];
+  function tr(clave, valores) {   // texto de la interfaz en el idioma elegido, con los {huecos} completados
+    let s = LG().ui[clave] ?? I18N.es.ui[clave] ?? clave;
+    if (valores) for (const k in valores) s = s.split(`{${k}}`).join(valores[k]);
+    return s;
+  }
+  const nombreCoh = c => LG().coh[c.id];
+  const nombreParam = k => LG().param[k];
+  const medTxt = k => LG().med[k];
+  const unidadTxt = u => LG().u[u] || u;
+  const catTxt = cat => LG().imc[cat];
+  const minuscula = x => /^\p{Lu}\p{Ll}/u.test(x) ? x[0].toLowerCase() + x.slice(1) : x;   // "Contractilidad del VI" -> "contractilidad del VI", "LV contractility" igual
+  // textos que dependen del momento (título del paciente, estado de la simulación): se guardan para traducirlos al cambiar de idioma
+  const vivos = {};
+  function vivo(id, fn) { vivos[id] = fn; $(id).textContent = fn(); }
+  const fmt = (x, d = 1) => (x == null || !isFinite(x)) ? "—" : x.toLocaleString(LG().loc, { minimumFractionDigits: d, maximumFractionDigits: d });
   const azar = (a, b) => a + (b - a) * Math.random();
   const normal = (m, sd) => m + sd * Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
   const svgNS = "http://www.w3.org/2000/svg";
   function el(tag, attrs, padre) { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (padre) padre.appendChild(e); return e; }
-  const textoPerfil = (pf, med) => [pf.sexo === "H" ? "Hombre" : "Mujer", `${fmt(pf.edad, 0)} años`, `${fmt(pf.altura * 100, 0)} cm`, `${fmt(pf.peso, 0)} kg`,
-    pf.fumador ? (pf.sexo === "H" ? "fumador" : "fumadora") : null, pf.diabetes ? "diabetes tipo 2" : null,
-    med && med !== "ninguno" ? (MEDICAMENTOS[med].corto || MEDICAMENTOS[med].nombre.toLowerCase()) : null].filter(Boolean).join(" · ");
+  const textoPerfil = (pf, med) => [tr(pf.sexo === "H" ? "hombre" : "mujer"), tr("anios", { e: fmt(pf.edad, 0) }), `${fmt(pf.altura * 100, 0)} cm`, `${fmt(pf.peso, 0)} kg`,
+    pf.fumador ? tr("fumador_" + pf.sexo) : null, pf.diabetes ? tr("diabetes2") : null,
+    med && med !== "ninguno" ? (medTxt(med).corto || medTxt(med).nombre.toLowerCase()) : null].filter(Boolean).join(" · ");
 
   // ------------------------------------------------------------------ worker con el modelo
   const fuente = $("codigo-modelo").textContent + "\n" + $("codigo-worker").textContent;
@@ -967,21 +1412,21 @@ self.onmessage = function (ev) {
 
   function evaluarCriterios(v, perdida) {
     const hta = v.PAS_mmHg >= 140 || v.PAD_mmHg >= 90;
-    const gradoHta = v.PAS_mmHg >= 180 || v.PAD_mmHg >= 110 ? "grado 3" : v.PAS_mmHg >= 160 || v.PAD_mmHg >= 100 ? "grado 2" : "grado 1";
+    const gradoHta = tr("dx_grado", { n: v.PAS_mmHg >= 180 || v.PAD_mmHg >= 110 ? 3 : v.PAS_mmHg >= 160 || v.PAD_mmHg >= 100 ? 2 : 1 });
     const lista = [
-      { n: "Hipertensión arterial" + (hta ? ` (${gradoHta})` : ""), si: hta, c: "PAS ≥ 140 o PAD ≥ 90 mmHg" },
-      { n: "IC con fracción de eyección reducida", si: v.FE_pct <= 40 && v.PAS_mmHg >= 90, c: "FE ≤ 40 % con PAS ≥ 90" },
-      { n: "IC con fracción de eyección conservada", si: v.FE_pct >= 50 && v.PAI_mmHg > U.PAI_p95 && v.PAS_mmHg >= 90, c: `FE ≥ 50 % y presión de la aurícula izquierda > ${fmt(U.PAI_p95)} mmHg (p95 de los sanos)` },
-      { n: "Insuficiencia cardíaca derecha", si: v.PVC_mmHg > U.PVC_p95 && v.IC_Lmin_m2 < icMed(v), c: `PVC > ${fmt(U.PVC_p95)} mmHg e índice cardíaco < ${fmt(icMed(v), 1)} L/min/m² (mediana de los sanos del mismo sexo)` },
-      { n: "Hipertensión pulmonar", si: v.PAPm_mmHg > 20, c: "Presión arterial pulmonar media > 20 mmHg" },
-      { n: "Estenosis aórtica" + (v.Grad_Ao_medio_mmHg >= 40 ? " (grave)" : v.Grad_Ao_medio_mmHg >= 20 ? " (moderada)" : ""), si: v.Grad_Ao_medio_mmHg >= 20, c: "Gradiente aórtico medio ≥ 20 mmHg (grave ≥ 40)" },
-      { n: "Estenosis mitral", si: v.Grad_Mi_medio_mmHg >= 5 && v.PAI_mmHg > U.PAI_p95, c: "Gradiente mitral medio ≥ 5 mmHg y presión auricular alta" },
-      { n: "Shock cardiogénico", si: v.PAS_mmHg < 90 && v.FE_pct <= 40 && v.IC_Lmin_m2 < 2.2 && v.PAI_mmHg > U.PAI_p95, c: "PAS < 90, FE ≤ 40 %, índice cardíaco < 2,2 L/min/m² y presiones de llenado altas" },
-      { n: "Shock distributivo", si: v.PAM_mmHg < 65 && v.IC_Lmin_m2 >= icMed(v), c: "PAM < 65 mmHg con índice cardíaco normal o alto" },
+      { n: tr("dx_hta") + (hta ? ` (${gradoHta})` : ""), si: hta, c: tr("dx_hta_c") },
+      { n: tr("dx_icfer"), si: v.FE_pct <= 40 && v.PAS_mmHg >= 90, c: tr("dx_icfer_c") },
+      { n: tr("dx_icfep"), si: v.FE_pct >= 50 && v.PAI_mmHg > U.PAI_p95 && v.PAS_mmHg >= 90, c: tr("dx_icfep_c", { x: fmt(U.PAI_p95) }) },
+      { n: tr("dx_icd"), si: v.PVC_mmHg > U.PVC_p95 && v.IC_Lmin_m2 < icMed(v), c: tr("dx_icd_c", { x: fmt(U.PVC_p95), y: fmt(icMed(v), 1) }) },
+      { n: tr("dx_htp"), si: v.PAPm_mmHg > 20, c: tr("dx_htp_c") },
+      { n: tr("dx_ea") + (v.Grad_Ao_medio_mmHg >= 40 ? ` (${tr("dx_grave")})` : v.Grad_Ao_medio_mmHg >= 20 ? ` (${tr("dx_moderada")})` : ""), si: v.Grad_Ao_medio_mmHg >= 20, c: tr("dx_ea_c") },
+      { n: tr("dx_em"), si: v.Grad_Mi_medio_mmHg >= 5 && v.PAI_mmHg > U.PAI_p95, c: tr("dx_em_c") },
+      { n: tr("dx_shc"), si: v.PAS_mmHg < 90 && v.FE_pct <= 40 && v.IC_Lmin_m2 < 2.2 && v.PAI_mmHg > U.PAI_p95, c: tr("dx_shc_c", { x: fmt(2.2, 1) }) },
+      { n: tr("dx_shd"), si: v.PAM_mmHg < 65 && v.IC_Lmin_m2 >= icMed(v), c: tr("dx_shd_c") },
     ];
     if (perdida > 0) {
-      lista.push({ n: "Hemorragia compensada (hipovolemia)", si: v.PAS_mmHg >= 90 && v.PAI_mmHg < U.PAI_p5, c: `Tras perder sangre: PAS ≥ 90 y presión de la aurícula izquierda < ${fmt(U.PAI_p5)} mmHg` });
-      lista.push({ n: "Shock hipovolémico", si: v.PAS_mmHg < 90, c: "Tras perder sangre: PAS < 90 mmHg" });
+      lista.push({ n: tr("dx_hc"), si: v.PAS_mmHg >= 90 && v.PAI_mmHg < U.PAI_p5, c: tr("dx_hc_c", { x: fmt(U.PAI_p5) }) });
+      lista.push({ n: tr("dx_shh"), si: v.PAS_mmHg < 90, c: tr("dx_shh_c") });
     }
     return lista;
   }
@@ -1068,9 +1513,9 @@ self.onmessage = function (ev) {
   };
   function estado(k, v) {
     const [lo, hi] = RANGOS[k];
-    if (v > hi) return { cls: (k === "PAS_mmHg" && v >= 180) || (k === "PAD_mmHg" && v >= 110) || (k === "FC_lpm" && v > 130) || (k === "PAI_mmHg" && v > 25) || (k === "PAPm_mmHg" && v >= 40) || (k === "PVC_mmHg" && v > 15) ? "critico" : "alto", txt: "▲ Alto" };
-    if (v < lo) return { cls: (k === "PAS_mmHg" && v < 80) || (k === "PAM_mmHg" && v < 60) || (k === "FE_pct" && v <= 30) || (k === "GC_Lmin" && v < 2.5) || (k === "IC" && v < 1.8) ? "critico" : "bajo", txt: "▼ Bajo" };
-    return { cls: "ok", txt: "● Normal" };
+    if (v > hi) return { cls: (k === "PAS_mmHg" && v >= 180) || (k === "PAD_mmHg" && v >= 110) || (k === "FC_lpm" && v > 130) || (k === "PAI_mmHg" && v > 25) || (k === "PAPm_mmHg" && v >= 40) || (k === "PVC_mmHg" && v > 15) ? "critico" : "alto", txt: tr("alto") };
+    if (v < lo) return { cls: (k === "PAS_mmHg" && v < 80) || (k === "PAM_mmHg" && v < 60) || (k === "FE_pct" && v <= 30) || (k === "GC_Lmin" && v < 2.5) || (k === "IC" && v < 1.8) ? "critico" : "bajo", txt: tr("bajo") };
+    return { cls: "ok", txt: tr("normal") };
   }
   // escala de la regla de cada tarjeta (de dónde a dónde se dibuja)
   const ESCALA_REGLA = {
@@ -1086,7 +1531,7 @@ self.onmessage = function (ev) {
   function tarjeta(nombre, valorHtml, clave, valor, ref, delta) {
     const e = estado(clave, valor);
     return `<div class="param"><div class="nombre">${nombre}<span class="estado ${e.cls}">${e.txt}</span></div>
-      <div class="valor">${valorHtml}</div>${regla(clave, valor, e.cls)}<div class="ref">Normal: ${ref}${delta ? ` · <span class="delta">${delta}</span>` : ""}</div></div>`;
+      <div class="valor">${valorHtml}</div>${regla(clave, valor, e.cls)}<div class="ref">${tr("ref_normal", { r: ref })}${delta ? ` · <span class="delta">${delta}</span>` : ""}</div></div>`;
   }
 
   // ------------------------------------------------------------------ vista del paciente (figura y circulación)
@@ -1196,8 +1641,8 @@ self.onmessage = function (ev) {
         <text x="${bx + bw / 2}" y="${by + bh + 15}" text-anchor="middle" font-size="12" font-family="var(--f-mono)" font-weight="600" fill="var(--oxi)">−${fmt(100 * signos.perdida, 0)} %</text></g>`;
     }
     const marcaEdema = signos.edema ? `<path d="M ${cx + u * 0.75} ${Y(7.35)} L ${cx + u * 1.35} ${Y(7.1)}" stroke="var(--warn)" stroke-width="1.5"/>
-      <text x="${cx + u * 1.4}" y="${Y(7.1) + 4}" font-size="11.5" font-weight="600" fill="var(--warn)">edemas</text>` : "";
-    return `<svg viewBox="0 0 240 300" role="img" aria-label="${mujer ? "Mujer" : "Hombre"} de ${fmt(edad, 0)} años, ${fmt(pf.altura * 100, 0)} cm y ${fmt(pf.peso, 0)} kg, a escala">
+      <text x="${cx + u * 1.4}" y="${Y(7.1) + 4}" font-size="11.5" font-weight="600" fill="var(--warn)">${tr("edemas")}</text>` : "";
+    return `<svg viewBox="0 0 240 300" role="img" aria-label="${tr("persona_aria", { s: tr(mujer ? "mujer" : "hombre"), e: fmt(edad, 0), a: fmt(pf.altura * 100, 0), p: fmt(pf.peso, 0) })}">
       ${regla}
       <line x1="16" y1="${suelo}" x2="236" y2="${suelo}" stroke="var(--suelo)" stroke-width="2"/>
       <line x1="34" y1="${top}" x2="${cx - rx - 6}" y2="${top}" stroke="var(--accent)" stroke-dasharray="3 3"/>
@@ -1230,24 +1675,24 @@ self.onmessage = function (ev) {
     const marca = 100 * (pos - 15) / 25;
     const cat = f.imc < 18.5 ? 0 : f.imc < 25 ? 1 : f.imc < 30 ? 2 : 3;
     const factores = [];
-    if (pf.fumador) factores.push(`<span class="factor">${ICONOS.fumador}${pf.sexo === "M" ? "Fumadora" : "Fumador"}</span>`);
-    if (pf.diabetes) factores.push(`<span class="factor">${ICONOS.diabetes}Diabetes tipo 2</span>`);
-    if (medicamento && medicamento !== "ninguno") factores.push(`<span class="factor">${ICONOS.medicacion}${MEDICAMENTOS[medicamento].nombre}</span>`);
+    if (pf.fumador) factores.push(`<span class="factor">${ICONOS.fumador}${tr("Fumador_" + pf.sexo)}</span>`);
+    if (pf.diabetes) factores.push(`<span class="factor">${ICONOS.diabetes}${tr("Diabetes2")}</span>`);
+    if (medicamento && medicamento !== "ninguno") factores.push(`<span class="factor">${ICONOS.medicacion}${medTxt(medicamento).nombre}</span>`);
     const signos = [];
-    if (sg.perdida > 0) signos.push(`Ha perdido el ${fmt(100 * sg.perdida, 0)} % de su sangre`);
-    if (sg.shock) signos.push(`Piel pálida y fría: tensión baja (PAS ${fmt(v.PAS_mmHg, 0)} mmHg)`);
-    if (sg.edema) signos.push(`Piernas hinchadas (edemas): presión venosa alta (${fmt(v.PVC_mmHg, 1)} mmHg)`);
-    if (sg.congestion) signos.push(`Le cuesta respirar: los pulmones se congestionan (aurícula izquierda ${fmt(v.PAI_mmHg, 1)} mmHg)`);
-    if (sg.htaGrave) signos.push(`Hipertensión grave (${fmt(v.PAS_mmHg, 0)}/${fmt(v.PAD_mmHg, 0)} mmHg): puede dar dolor de cabeza`);
-    if (sg.taquicardia) signos.push(`Taquicardia: el corazón late deprisa (${fmt(v.FC_lpm, 0)} lpm)`);
-    return `<div><div class="linea-1">${pf.sexo === "M" ? "Mujer" : "Hombre"}, ${fmt(pf.edad, 0)} años</div>
-        <div class="linea-2">${fmt(pf.altura * 100, 0)} cm · ${fmt(pf.peso, 0)} kg · IMC ${fmt(f.imc, 1)} (${f.catIMC})</div></div>
-      <div class="imc" role="img" aria-label="IMC ${fmt(f.imc, 1)}: ${f.catIMC}">
-        <div class="pista">${["bajo peso", "normal", "sobrepeso", "obesidad"].map((n, i) => `<span class="${i === cat ? "actual" : ""}" title="${n}"></span>`).join("")}<i class="marca" style="left:${marca}%"></i></div>
-        <div class="escala"><span></span><span>18,5</span><span>25</span><span>30</span></div>
+    if (sg.perdida > 0) signos.push(tr("sig_perdida", { x: fmt(100 * sg.perdida, 0) }));
+    if (sg.shock) signos.push(tr("sig_shock", { x: fmt(v.PAS_mmHg, 0) }));
+    if (sg.edema) signos.push(tr("sig_edema", { x: fmt(v.PVC_mmHg, 1) }));
+    if (sg.congestion) signos.push(tr("sig_congestion", { x: fmt(v.PAI_mmHg, 1) }));
+    if (sg.htaGrave) signos.push(tr("sig_hta", { x: fmt(v.PAS_mmHg, 0), y: fmt(v.PAD_mmHg, 0) }));
+    if (sg.taquicardia) signos.push(tr("sig_taqui", { x: fmt(v.FC_lpm, 0) }));
+    return `<div><div class="linea-1">${tr("edad_sexo", { s: tr(pf.sexo === "M" ? "mujer" : "hombre"), e: fmt(pf.edad, 0) })}</div>
+        <div class="linea-2">${fmt(pf.altura * 100, 0)} cm · ${fmt(pf.peso, 0)} kg · ${tr("imc")} ${fmt(f.imc, 1)} (${catTxt(f.catIMC)})</div></div>
+      <div class="imc" role="img" aria-label="${tr("imc")} ${fmt(f.imc, 1)}: ${catTxt(f.catIMC)}">
+        <div class="pista">${["bajo peso", "normal", "sobrepeso", "obesidad"].map((n, i) => `<span class="${i === cat ? "actual" : ""}" title="${catTxt(n)}"></span>`).join("")}<i class="marca" style="left:${marca}%"></i></div>
+        <div class="escala"><span></span><span>${fmt(18.5, 1)}</span><span>25</span><span>30</span></div>
       </div>
-      <div class="factores">${factores.join("") || '<span class="factor ninguno">Sin tabaco, diabetes ni medicación</span>'}</div>
-      ${signos.length ? `<div class="signos"><span class="titulo-fig">Qué notaría el paciente</span><ul>${signos.map(x => `<li>${x}</li>`).join("")}</ul><small>Signos típicos de estos valores; la figura es una ilustración.</small></div>` : ""}`;
+      <div class="factores">${factores.join("") || `<span class="factor ninguno">${tr("sin_factores")}</span>`}</div>
+      ${signos.length ? `<div class="signos"><span class="titulo-fig">${tr("que_notaria")}</span><ul>${signos.map(x => `<li>${x}</li>`).join("")}</ul><small>${tr("signos_nota")}</small></div>` : ""}`;
   }
 
   function svgCircuito(v, ic) {
@@ -1274,17 +1719,17 @@ self.onmessage = function (ev) {
       return `<path d="${velos}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
     };
     const xAo = cxI + rxI + 8, yMi = cy - ryI - 8;
-    return `<svg viewBox="0 0 600 340" role="img" aria-label="Esquema de la circulación con la tensión, las presiones y el gasto cardíaco del paciente">
+    return `<svg viewBox="0 0 600 340" role="img" aria-label="${tr("c_aria")}">
       <defs>
         <marker id="fl-oxi" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--oxi)"/></marker>
         <marker id="fl-des" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--desoxi)"/></marker>
       </defs>
       <rect x="205" y="14" width="190" height="46" rx="23" fill="${congestion ? "var(--warn-bg)" : "var(--surface-2)"}" stroke="${congestion ? "var(--warn)" : "var(--line-2)"}"/>
-      <text x="300" y="${congestion ? 35 : 42}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">Pulmones</text>
-      ${congestion ? `<text x="300" y="52" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--warn)">congestión</text>` : ""}
+      <text x="300" y="${congestion ? 35 : 42}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">${tr("c_pulmones")}</text>
+      ${congestion ? `<text x="300" y="52" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--warn)">${tr("c_congestion")}</text>` : ""}
       <rect x="205" y="276" width="190" height="52" rx="26" fill="var(--surface-2)" stroke="var(--line-2)"/>
-      <text x="300" y="298" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">Resto del cuerpo</text>
-      <text class="v" x="300" y="318" text-anchor="middle" font-size="13">IC ${fmt(ic, 1)} L/min/m²</text>
+      <text x="300" y="298" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">${tr("c_cuerpo")}</text>
+      <text class="v" x="300" y="318" text-anchor="middle" font-size="13">${tr("c_ic")} ${fmt(ic, 1)} L/min/m²</text>
       <circle cx="${300 + 70}" cy="313" r="5" fill="${est("IC", ic)}"/>
       ${vaso(`M 262 ${cy - 52} L 262 66`, "var(--desoxi)", "fl-des")}
       ${vaso(`M 338 60 L 338 ${yMi - 18}`, "var(--oxi)", "fl-oxi")}
@@ -1293,23 +1738,23 @@ self.onmessage = function (ev) {
       <path d="M 300 ${cy + 92} C 210 ${cy + 40} 196 ${cy - 34} 222 ${cy - 62} C 246 ${cy - 86} 286 ${cy - 76} 300 ${cy - 52} C 314 ${cy - 76} ${354 + 30 * (esc - 1)} ${cy - 86} ${378 + 30 * (esc - 1)} ${cy - 62} C ${404 + 30 * (esc - 1)} ${cy - 34} 390 ${cy + 40} 300 ${cy + 92} Z" fill="var(--surface)" stroke="var(--line-2)" stroke-width="1.5"/>
       <ellipse class="vaciado" style="--latido:${lat}s;--sistole:.86" cx="262" cy="${cy}" rx="32" ry="46" fill="var(--desoxi-soft)" stroke="var(--desoxi)" stroke-width="1.5"/>
       <ellipse class="vaciado" style="--latido:${lat}s;--sistole:${sist}" cx="${cxI}" cy="${cy}" rx="${rxI}" ry="${ryI}" fill="var(--oxi-soft)" stroke="var(--oxi)" stroke-width="1.5"/>
-      <ellipse cx="${cxI}" cy="${cy}" rx="${(rxI * sist).toFixed(1)}" ry="${(ryI * sist).toFixed(1)}" fill="none" stroke="var(--oxi)" stroke-dasharray="3 4" stroke-opacity=".75"><title>Tamaño al final de la contracción</title></ellipse>
-      <text class="n" x="262" y="${cy + 5}" text-anchor="middle" font-size="12">VD</text>
-      <text class="n" x="${cxI}" y="${cy - 6}" text-anchor="middle" font-size="12">VI</text>
-      <text class="v" x="${cxI}" y="${cy + 14}" text-anchor="middle" font-size="14">FE ${fmt(v.FE_pct, 0)} %</text>
+      <ellipse cx="${cxI}" cy="${cy}" rx="${(rxI * sist).toFixed(1)}" ry="${(ryI * sist).toFixed(1)}" fill="none" stroke="var(--oxi)" stroke-dasharray="3 4" stroke-opacity=".75"><title>${tr("c_fin")}</title></ellipse>
+      <text class="n" x="262" y="${cy + 5}" text-anchor="middle" font-size="12">${tr("c_vd")}</text>
+      <text class="n" x="${cxI}" y="${cy - 6}" text-anchor="middle" font-size="12">${tr("c_vi")}</text>
+      <text class="v" x="${cxI}" y="${cy + 14}" text-anchor="middle" font-size="14">${tr("c_fe")} ${fmt(v.FE_pct, 0)}${IDIOMA === "en" ? "" : " "}%</text>
       <circle cx="${cxI}" cy="${cy + 30}" r="4.5" fill="${est("FE_pct", v.FE_pct)}"/>
       ${valvula(xAo, cy, true, estAo)}${valvula(cxI, yMi, false, estMi)}
-      ${estAo ? `<text x="${xAo + 22}" y="${cy - 14}" font-size="11.5" fill="var(--warn)" font-weight="600">estenosis ${fmt(v.Grad_Ao_medio_mmHg, 0)} mmHg</text>` : ""}
-      ${estMi ? `<text x="${cxI}" y="${yMi + 26}" text-anchor="middle" font-size="11.5" fill="var(--warn)" font-weight="600">estenosis ${fmt(v.Grad_Mi_medio_mmHg, 0)} mmHg</text>` : ""}
-      ${nota(492, 214, "Aorta", `${fmt(v.PAS_mmHg, 0)}/${fmt(v.PAD_mmHg, 0)}`, est(pa[0], pa[1]))}
-      <text x="492" y="252" font-size="12">mmHg · PAM ${fmt(v.PAM_mmHg, 0)}</text>
-      ${nota(108, 214, "Vena cava", `${fmt(v.PVC_mmHg, 1)}`, est("PVC_mmHg", v.PVC_mmHg), "end")}
-      <text x="108" y="252" font-size="12" text-anchor="end">mmHg (PVC)</text>
-      ${nota(198, 82, "Art. pulmonar", `${fmt(v.PAPs_mmHg, 0)}/${fmt(v.PAPd_mmHg, 0)}`, est("PAPm_mmHg", v.PAPm_mmHg), "end")}
-      ${nota(402, 82, "Aurícula izq.", `${fmt(v.PAI_mmHg, 1)}`, est("PAI_mmHg", v.PAI_mmHg))}
+      ${estAo ? `<text x="${xAo + 22}" y="${cy - 14}" font-size="11.5" fill="var(--warn)" font-weight="600">${tr("c_estenosis", { x: fmt(v.Grad_Ao_medio_mmHg, 0) })}</text>` : ""}
+      ${estMi ? `<text x="${cxI}" y="${yMi + 26}" text-anchor="middle" font-size="11.5" fill="var(--warn)" font-weight="600">${tr("c_estenosis", { x: fmt(v.Grad_Mi_medio_mmHg, 0) })}</text>` : ""}
+      ${nota(492, 214, tr("c_aorta"), `${fmt(v.PAS_mmHg, 0)}/${fmt(v.PAD_mmHg, 0)}`, est(pa[0], pa[1]))}
+      <text x="492" y="252" font-size="12">${tr("c_pam", { x: fmt(v.PAM_mmHg, 0) })}</text>
+      ${nota(108, 214, tr("c_vc"), `${fmt(v.PVC_mmHg, 1)}`, est("PVC_mmHg", v.PVC_mmHg), "end")}
+      <text x="108" y="252" font-size="12" text-anchor="end">${tr("c_pvc")}</text>
+      ${nota(198, 82, tr("c_ap"), `${fmt(v.PAPs_mmHg, 0)}/${fmt(v.PAPd_mmHg, 0)}`, est("PAPm_mmHg", v.PAPm_mmHg), "end")}
+      ${nota(402, 82, tr("c_ai"), `${fmt(v.PAI_mmHg, 1)}`, est("PAI_mmHg", v.PAI_mmHg))}
       <g transform="translate(26 30) scale(26)"><path class="late" style="--latido:${lat}s" d="${CORAZON}" fill="var(--oxi)"/></g>
-      <text class="v" x="46" y="37" font-size="17">${fmt(v.FC_lpm, 0)}</text><text x="${50 + 10.5 * String(Math.round(v.FC_lpm)).length}" y="37" font-size="12">lpm</text>
-      <text class="n" x="584" y="28" text-anchor="end" font-size="12.5">Gasto cardíaco</text>
+      <text class="v" x="46" y="37" font-size="17">${fmt(v.FC_lpm, 0)}</text><text x="${50 + 10.5 * String(Math.round(v.FC_lpm)).length}" y="37" font-size="12">${tr("c_lpm")}</text>
+      <text class="n" x="584" y="28" text-anchor="end" font-size="12.5">${tr("c_gc")}</text>
       <text class="v" x="584" y="49" text-anchor="end" font-size="17">${fmt(gc, 1)} L/min</text>
     </svg>`;
   }
@@ -1325,67 +1770,67 @@ self.onmessage = function (ev) {
   function pintar(pac, r) {
     const v = r.clinicas, rep = r.reposo, c = construir(pac), f = c.f;
     const ic = v.GC_Lmin / f.sc;
-    $("perfil-paciente").textContent = textoPerfil(pac.perfil, pac.medicamento) + ` · IMC ${fmt(f.imc, 1)} (${f.catIMC})`;
-    const d = (x, y, u, dec = 0) => rep ? `${x - y >= 0 ? "+" : "−"}${fmt(Math.abs(x - y), dec)} ${u} vs. antes` : "";
+    $("perfil-paciente").textContent = textoPerfil(pac.perfil, pac.medicamento) + ` · ${tr("imc")} ${fmt(f.imc, 1)} (${catTxt(f.catIMC)})`;
+    const d = (x, y, u, dec = 0) => rep ? tr("vs_antes", { d: `${x - y >= 0 ? "+" : "−"}${fmt(Math.abs(x - y), dec)}`, u }) : "";
     $("parametros").innerHTML = [
-      tarjeta("Presión arterial", `${fmt(v.PAS_mmHg, 0)}/${fmt(v.PAD_mmHg, 0)} <small>(${fmt(v.PAM_mmHg, 0)}) mmHg</small>`, v.PAS_mmHg < 90 || v.PAS_mmHg >= 140 ? "PAS_mmHg" : "PAD_mmHg", v.PAS_mmHg < 90 || v.PAS_mmHg >= 140 ? v.PAS_mmHg : v.PAD_mmHg, "90–139 / 60–89", rep ? `antes ${fmt(rep.PAS, 0)}/${fmt(rep.PAD, 0)}` : ""),
-      tarjeta("Frecuencia cardíaca", `${fmt(v.FC_lpm, 0)} <small>lpm</small>`, "FC_lpm", v.FC_lpm, "60–100", d(v.FC_lpm, rep && rep.FC, "lpm")),
-      tarjeta("Gasto cardíaco", `${fmt(v.GC_Lmin, 1)} <small>L/min</small>`, "GC_Lmin", v.GC_Lmin, "4–8"),
-      tarjeta("Índice cardíaco", `${fmt(ic, 1)} <small>L/min/m²</small>`, "IC", ic, "2,5–4"),
-      tarjeta("Fracción de eyección", `${fmt(v.FE_pct, 0)} <small>%</small>`, "FE_pct", v.FE_pct, "≥ 50 %"),
-      tarjeta("Presión venosa central", `${fmt(v.PVC_mmHg, 1)} <small>mmHg</small>`, "PVC_mmHg", v.PVC_mmHg, "2–8"),
-      tarjeta("Aurícula izquierda", `${fmt(v.PAI_mmHg, 1)} <small>mmHg</small>`, "PAI_mmHg", v.PAI_mmHg, "6–12"),
-      tarjeta("Arteria pulmonar", `${fmt(v.PAPs_mmHg, 0)}/${fmt(v.PAPd_mmHg, 0)} <small>(${fmt(v.PAPm_mmHg, 0)}) mmHg</small>`, "PAPm_mmHg", v.PAPm_mmHg, "media < 20"),
-      tarjeta("Volumen telediastólico", `${fmt(v.EDV_mL, 0)} <small>mL</small>`, "EDV_mL", v.EDV_mL, "70–150"),
+      tarjeta(tr("t_pa"), `${fmt(v.PAS_mmHg, 0)}/${fmt(v.PAD_mmHg, 0)} <small>(${fmt(v.PAM_mmHg, 0)}) mmHg</small>`, v.PAS_mmHg < 90 || v.PAS_mmHg >= 140 ? "PAS_mmHg" : "PAD_mmHg", v.PAS_mmHg < 90 || v.PAS_mmHg >= 140 ? v.PAS_mmHg : v.PAD_mmHg, "90–139 / 60–89", rep ? tr("antes_pa", { s: fmt(rep.PAS, 0), d: fmt(rep.PAD, 0) }) : ""),
+      tarjeta(tr("t_fc"), `${fmt(v.FC_lpm, 0)} <small>${unidadTxt("lpm")}</small>`, "FC_lpm", v.FC_lpm, "60–100", d(v.FC_lpm, rep && rep.FC, unidadTxt("lpm"))),
+      tarjeta(tr("t_gc"), `${fmt(v.GC_Lmin, 1)} <small>L/min</small>`, "GC_Lmin", v.GC_Lmin, "4–8"),
+      tarjeta(tr("t_ic"), `${fmt(ic, 1)} <small>L/min/m²</small>`, "IC", ic, `${fmt(2.5, 1)}–4`),
+      tarjeta(tr("t_fe"), `${fmt(v.FE_pct, 0)} <small>%</small>`, "FE_pct", v.FE_pct, IDIOMA === "en" ? "≥ 50%" : "≥ 50 %"),
+      tarjeta(tr("t_pvc"), `${fmt(v.PVC_mmHg, 1)} <small>mmHg</small>`, "PVC_mmHg", v.PVC_mmHg, "2–8"),
+      tarjeta(tr("t_pai"), `${fmt(v.PAI_mmHg, 1)} <small>mmHg</small>`, "PAI_mmHg", v.PAI_mmHg, "6–12"),
+      tarjeta(tr("t_pap"), `${fmt(v.PAPs_mmHg, 0)}/${fmt(v.PAPd_mmHg, 0)} <small>(${fmt(v.PAPm_mmHg, 0)}) mmHg</small>`, "PAPm_mmHg", v.PAPm_mmHg, tr("media_menor")),
+      tarjeta(tr("t_edv"), `${fmt(v.EDV_mL, 0)} <small>mL</small>`, "EDV_mL", v.EDV_mL, "70–150"),
     ].join("");
     pintarVista(pac, v, f, ic);
 
     const o = r.ondas;
     grafica($("g-presion"), [
-      { x: o.t, y: o.P_ao, color: "var(--s2)", nombre: "Aorta", unidad: "mmHg" },
-      { x: o.t, y: o.P_lv, color: "var(--s1)", nombre: "Ventrículo izq.", unidad: "mmHg" },
-    ], { alto: 250, yDesdeCero: true, xEtiqueta: "tiempo (s)", xUnidad: "s", xFmt: t => fmt(t, 1), aria: "Presión aórtica y ventricular" });
-    grafica($("g-volumen"), [{ x: o.t, y: o.V_lv, color: "var(--s3)", nombre: "Volumen VI", unidad: "mL" }],
-      { alto: 170, xEtiqueta: "tiempo (s)", xUnidad: "s", xFmt: t => fmt(t, 1), aria: "Volumen del ventrículo izquierdo" });
-    grafica($("g-pv"), [{ x: r.pv.V, y: r.pv.P, color: "var(--s1)", nombre: "Bucle PV" }],
-      { alto: 250, cerrar: true, yDesdeCero: true, xIgual: true, xEtiqueta: "volumen (mL)", xFmt: x => fmt(x, 0), aria: "Bucle presión-volumen" });
+      { x: o.t, y: o.P_ao, color: "var(--s2)", nombre: tr("s_aorta"), unidad: "mmHg" },
+      { x: o.t, y: o.P_lv, color: "var(--s1)", nombre: tr("s_vi"), unidad: "mmHg" },
+    ], { alto: 250, yDesdeCero: true, xEtiqueta: tr("x_tiempo"), xUnidad: "s", xFmt: t => fmt(t, 1), aria: tr("a_presion") });
+    grafica($("g-volumen"), [{ x: o.t, y: o.V_lv, color: "var(--s3)", nombre: tr("s_volvi"), unidad: "mL" }],
+      { alto: 170, xEtiqueta: tr("x_tiempo"), xUnidad: "s", xFmt: t => fmt(t, 1), aria: tr("a_volumen") });
+    grafica($("g-pv"), [{ x: r.pv.V, y: r.pv.P, color: "var(--s1)", nombre: tr("s_pv") }],
+      { alto: 250, cerrar: true, yDesdeCero: true, xIgual: true, xEtiqueta: tr("x_volumen"), xFmt: x => fmt(x, 0), aria: tr("a_pv") });
 
     const tend = $("bloque-tendencia");
     tend.hidden = !r.tendencia;
     if (r.tendencia) {
       const T = r.tendencia;
-      grafica($("g-pam"), [{ x: T.t, y: T.PAM, color: "var(--s2)", nombre: "PAM", unidad: "mmHg" }],
-        { alto: 190, ref: { y: rep.PAM, texto: `antes: ${fmt(rep.PAM, 0)}` }, xEtiqueta: "segundos tras la hemorragia", xUnidad: "s", xFmt: t => fmt(t, 0), aria: "PAM tras la hemorragia" });
-      grafica($("g-fc"), [{ x: T.t, y: T.FC, color: "var(--s1)", nombre: "FC", unidad: "lpm" }],
-        { alto: 190, ref: { y: rep.FC, texto: `antes: ${fmt(rep.FC, 0)}` }, xEtiqueta: "segundos tras la hemorragia", xUnidad: "s", xFmt: t => fmt(t, 0), aria: "FC tras la hemorragia" });
+      grafica($("g-pam"), [{ x: T.t, y: T.PAM, color: "var(--s2)", nombre: tr("s_pam"), unidad: "mmHg" }],
+        { alto: 190, ref: { y: rep.PAM, texto: tr("ref_antes", { x: fmt(rep.PAM, 0) }) }, xEtiqueta: tr("x_tras"), xUnidad: "s", xFmt: t => fmt(t, 0), aria: tr("a_pam") });
+      grafica($("g-fc"), [{ x: T.t, y: T.FC, color: "var(--s1)", nombre: tr("s_fc"), unidad: unidadTxt("lpm") }],
+        { alto: 190, ref: { y: rep.FC, texto: tr("ref_antes", { x: fmt(rep.FC, 0) }) }, xEtiqueta: tr("x_tras"), xUnidad: "s", xFmt: t => fmt(t, 0), aria: tr("a_fc") });
     }
 
     const lista = evaluarCriterios(v, pac.perdida);
     const cumple = lista.filter(x => x.si);
     const sano = COHORTES[0].ok(v) && cumple.length === 0;
     $("lista-dx").innerHTML = cumple.map(x => `<li class="si"><span class="icono">✓</span><div><strong>${x.n}</strong><span>${x.c}</span></div></li>`).join("")
-      + (cumple.length ? "" : `<li><span class="icono">–</span><div><strong>${sano ? "Ninguno: valores de una persona sana" : "Ninguno de los criterios de enfermedad"}</strong><span>${sano ? "Tensión, FE y gasto cardíaco dentro de lo normal." : "Algún valor está fuera de lo normal, pero no cumple los criterios completos de ninguna enfermedad."}</span></div></li>`);
+      + (cumple.length ? "" : `<li><span class="icono">–</span><div><strong>${tr(sano ? "dx_ninguno_sano" : "dx_ninguno")}</strong><span>${tr(sano ? "dx_sano_txt" : "dx_ninguno_txt")}</span></div></li>`);
 
     // tabla: perfil y parámetros finales del modelo
     const pf = pac.perfil, pm = c.params;
     const fila = (a, b, u, extra) => `<tr><td>${a}</td><td class="num">${b}</td><td>${u}</td><td class="num">${extra}</td></tr>`;
     const filas = [
-      `<tr><th colspan="4">Perfil</th></tr>`,
-      fila("Edad → resistencia sistémica · rigidez aórtica", `×${fmt(f.fR, 2)} · ×${fmt(f.fE, 2)}`, "", pf.fumador ? "incluye tabaco ×1,21" : ""),
-      fila("Superficie corporal", fmt(f.sc, 2), "m²", ""),
-      fila("Tamaño del sistema (s)", fmt(f.s, 2), "", "volúmenes ×s, rigideces y resistencias ÷s"),
-      fila("Sangre total del modelo", fmt(c.sangreTotal, 0), "mL", "5300 × s"),
-      fila("Sangre activa (volumen tensionado)", fmt(TENSIONADO_REF + c.volumenExtra, 0), "mL", `${c.volumenExtra >= 0 ? "+" : "−"}${fmt(Math.abs(c.volumenExtra), 0)} mL`),
-      pf.diabetes ? fila("Diabetes → rigidez en el llenado", `×${fmt(DIABETES_LAMBDA, 2)}`, "", `+${fmt(DIABETES_VOL * f.s, 0)} mL de volumen`) : "",
-      pac.medicamento && pac.medicamento !== "ninguno" ? fila("Medicación", MEDICAMENTOS[pac.medicamento].nombre, "", "") : "",
-      pac.perdida > 0 ? fila("Sangre perdida", fmt(c.perdidaML, 0), "mL", `${fmt(100 * pac.perdida, 0)} % del total`) : "",
-      `<tr><th colspan="4">Parámetros finales del modelo</th></tr>`,
+      `<tr><th colspan="4">${tr("th_perfil")}</th></tr>`,
+      fila(tr("f_edad"), `×${fmt(f.fR, 2)} · ×${fmt(f.fE, 2)}`, "", pf.fumador ? tr("f_tabaco", { x: fmt(TABACO_EAO, 2) }) : ""),
+      fila(tr("f_sc"), fmt(f.sc, 2), "m²", ""),
+      fila(tr("f_tamano"), fmt(f.s, 2), "", tr("f_tamano_txt")),
+      fila(tr("f_sangre"), fmt(c.sangreTotal, 0), "mL", `${fmt(SANGRE_REF, 0)} × s`),
+      fila(tr("f_activa"), fmt(TENSIONADO_REF + c.volumenExtra, 0), "mL", `${c.volumenExtra >= 0 ? "+" : "−"}${fmt(Math.abs(c.volumenExtra), 0)} mL`),
+      pf.diabetes ? fila(tr("f_diab"), `×${fmt(DIABETES_LAMBDA, 2)}`, "", tr("f_diab_vol", { x: fmt(DIABETES_VOL * f.s, 0) })) : "",
+      pac.medicamento && pac.medicamento !== "ninguno" ? fila(tr("f_med"), medTxt(pac.medicamento).nombre, "", "") : "",
+      pac.perdida > 0 ? fila(tr("f_perdida"), fmt(c.perdidaML, 0), "mL", tr("f_del_total", { x: fmt(100 * pac.perdida, 0) })) : "",
+      `<tr><th colspan="4">${tr("th_finales")}</th></tr>`,
       ...[...BASE, "period"].map(k => {
         const val = pm[k], rel = val / NOMINAL[k];
-        return fila(NOMBRE_PARAM[k], fmt(val, val < 0.1 ? 4 : 3), UNIDAD_PARAM[k], `×${fmt(rel, 2)}`);
+        return fila(nombreParam(k), fmt(val, val < 0.1 ? 4 : 3), UNIDAD_PARAM[k], `×${fmt(rel, 2)}`);
       }),
     ];
-    $("tabla-param").innerHTML = `<thead><tr><th>Parámetro</th><th style="text-align:right">Valor</th><th>Unidad</th><th style="text-align:right">vs. nominal</th></tr></thead><tbody>${filas.join("")}</tbody>`;
+    $("tabla-param").innerHTML = `<thead><tr><th>${tr("th_param")}</th><th style="text-align:right">${tr("th_valor")}</th><th>${tr("th_unidad")}</th><th style="text-align:right">${tr("th_vs")}</th></tr></thead><tbody>${filas.join("")}</tbody>`;
     ultimo = pac; ultimoR = r;
   }
 
@@ -1403,30 +1848,31 @@ self.onmessage = function (ev) {
     try {
       do {
         intento++;
-        $("estado-sim").textContent = `Simulando paciente… (intento ${intento})`;
+        const n = intento; vivo("estado-sim", () => tr("sim_intento", { n }));
         pac = pacienteAleatorio(coh, conPerfil);
         r = await simularPaciente(pac);
       } while (exigir && !aceptable(coh, r.clinicas) && intento < 25);
-      const cumple = aceptable(coh, r.clinicas);
-      $("titulo-paciente").textContent = coh.nombre;
-      $("meta-paciente").textContent = `paciente aleatorio · ${intento} ${intento === 1 ? "intento" : "intentos"} · ${fmt((performance.now() - t0) / 1000, 1)} s`;
-      $("estado-sim").textContent = exigir && !cumple ? "No se encontró un paciente que cumpla los criterios en 25 intentos; se muestra el último." : (pac.perdida > 0 ? `Hemorragia del ${fmt(100 * pac.perdida, 0)} % simulada: reposo, calibración del reflejo y 2 minutos después.` : pac.antes ? "Shock agudo simulado: reposo antes del shock, calibración del reflejo y 2 minutos después." : "Simulación completada: 60 s, valores de los 5 últimos latidos.");
+      const cumple = aceptable(coh, r.clinicas), seg = (performance.now() - t0) / 1000, n = intento, p = pac;
+      vivo("titulo-paciente", () => nombreCoh(coh));
+      vivo("meta-paciente", () => tr(n === 1 ? "meta_1" : "meta_n", { n, s: fmt(seg, 1) }));
+      vivo("estado-sim", () => exigir && !cumple ? tr("no_encontrado") : (p.perdida > 0 ? tr("fin_hem", { x: fmt(100 * p.perdida, 0) }) : p.antes ? tr("fin_agudo") : tr("fin_cronico")));
       pintar(pac, r);
-    } catch (e) { $("estado-sim").textContent = "La simulación falló: " + e.message; }
+    } catch (e) { vivo("estado-sim", () => tr("fallo", { e: e.message })); }
     bloquear(false);
   }
 
   // modo crear
   const valores = {};
   function htmlDeslizador(d) {
-    return `<div class="deslizador"><div class="fila"><label for="rng-${d.k}">${d.t}</label><output id="out-${d.k}"></output></div>
-      <input type="range" id="rng-${d.k}" min="${d.min}" max="${d.max}" step="${d.paso}">${d.ayuda ? `<small>${d.ayuda}</small>` : ""}</div>`;
+    const [titulo, ayuda] = LG().desliz[d.k];
+    return `<div class="deslizador"><div class="fila"><label for="rng-${d.k}">${titulo}</label><output id="out-${d.k}"></output></div>
+      <input type="range" id="rng-${d.k}" min="${d.min}" max="${d.max}" step="${d.paso}">${ayuda ? `<small>${ayuda}</small>` : ""}</div>`;
   }
   function construirDeslizadores() {
     $("deslizadores-perfil").innerHTML = DESLIZ_PERFIL.map(htmlDeslizador).join("");
     let grupo = null, html = "";
     for (const d of DESLIZ) {
-      if (d.g !== grupo) { if (grupo) html += "</div>"; html += `<div class="grupo"><h3>${d.g}</h3>`; grupo = d.g; }
+      if (d.g !== grupo) { if (grupo) html += "</div>"; html += `<div class="grupo"><h3>${LG().grupo[d.g]}</h3>`; grupo = d.g; }
       html += htmlDeslizador(d);
     }
     $("deslizadores").innerHTML = html + "</div>";
@@ -1434,7 +1880,7 @@ self.onmessage = function (ev) {
   }
   function leerDeslizador(d) {
     const v = parseFloat($(`rng-${d.k}`).value); valores[d.k] = v;
-    $(`out-${d.k}`).textContent = d.unidad ? `${d.k === "vol" && v > 0 ? "+" : ""}${fmt(v, 0)} ${d.unidad}` : `×${fmt(v, 2)}`;
+    $(`out-${d.k}`).textContent = d.unidad ? `${d.k === "vol" && v > 0 ? "+" : ""}${fmt(v, 0)} ${unidadTxt(d.unidad)}` : `×${fmt(v, 2)}`;
     if (DESLIZ_PERFIL.includes(d)) resumenPerfil();
   }
   function ponerDeslizadores(vals) {
@@ -1447,8 +1893,8 @@ self.onmessage = function (ev) {
   function resumenPerfil() {
     if (valores.peso == null || valores.altura == null || valores.edad == null) return;
     const f = factoresPerfil(perfilCrear());
-    $("resumen-corporal").innerHTML = `IMC <b>${fmt(f.imc, 1)}</b> (${f.catIMC}) · superficie ${fmt(f.sc, 2)} m² · tamaño ×${fmt(f.s, 2)}<br>
-      Por la edad${perfilCrear().fumador ? " y el tabaco" : ""}: resistencia ×${fmt(f.fR, 2)}, rigidez aórtica ×${fmt(f.fE, 2)}`;
+    $("resumen-corporal").innerHTML = tr("resumen", { imc: fmt(f.imc, 1), cat: catTxt(f.catIMC), sc: fmt(f.sc, 2), s: fmt(f.s, 2),
+      tab: perfilCrear().fumador ? tr("resumen_tabaco") : "", fr: fmt(f.fR, 2), fe: fmt(f.fE, 2) });
   }
   const NORMAL = { E_es_lvf: 1, lambda_lvf: 1, E_es_rvf: 1, R_sys: 1, E_es_ao: 1, R_pul: 1, R_av: 1, R_mt: 1, vol: 0, fc: 80,
     edad: 45, altura: 175, peso: 70 };
@@ -1463,14 +1909,14 @@ self.onmessage = function (ev) {
     const pac = { perfil: perfilCrear(), base, volBase: valores.vol, aplicarDifFC: false, medicamento: $("sel-medicacion").value,
       perdida: hem ? parseFloat($("rng-perdida").value) / 100 : 0, reflejo: $("chk-reflejo").checked };
     const t0 = performance.now();
-    $("estado-sim").textContent = hem ? "Simulando: reposo, calibración del reflejo y hemorragia…" : "Simulando 60 s…";
+    vivo("estado-sim", () => tr(hem ? "sim_hem" : "sim_60"));
     try {
-      const r = await simularPaciente(pac);
-      $("titulo-paciente").textContent = hem ? `Paciente creado · hemorragia del ${fmt(100 * pac.perdida, 0)} %${pac.reflejo ? "" : " sin barorreflejo"}` : "Paciente creado";
-      $("meta-paciente").textContent = `${fmt((performance.now() - t0) / 1000, 1)} s de cálculo`;
-      $("estado-sim").textContent = r.clinicas.var_PAS_mmHg > 0.5 ? "Aviso: el paciente no llega a un equilibrio estable (la tensión cambia de un latido a otro)." : "Simulación completada.";
+      const r = await simularPaciente(pac), seg = (performance.now() - t0) / 1000, inestable = r.clinicas.var_PAS_mmHg > 0.5;
+      vivo("titulo-paciente", () => hem ? tr("creado_hem", { x: fmt(100 * pac.perdida, 0) }) + (pac.reflejo ? "" : tr("sin_reflejo")) : tr("creado"));
+      vivo("meta-paciente", () => tr("meta_calculo", { s: fmt(seg, 1) }));
+      vivo("estado-sim", () => tr(inestable ? "aviso_inestable" : "completada"));
       pintar(pac, r);
-    } catch (e) { $("estado-sim").textContent = "La simulación falló: " + e.message; }
+    } catch (e) { vivo("estado-sim", () => tr("fallo", { e: e.message })); }
     bloquear(false);
   }
 
@@ -1482,19 +1928,17 @@ self.onmessage = function (ev) {
   }
 
   // ------------------------------------------------------------------ inicio
-  $("sel-cohorte").innerHTML = COHORTES.map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
-  $("sel-medicacion").innerHTML = Object.entries(MEDICAMENTOS).map(([k, m]) => `<option value="${k}">${m.nombre}</option>`).join("");
-  function notaMedicacion() { $("nota-medicacion").textContent = MEDICAMENTOS[$("sel-medicacion").value].nota || ""; }
+  function notaMedicacion() { $("nota-medicacion").textContent = medTxt($("sel-medicacion").value).nota || ""; }
   function notaCohorte() {
     const c = COHORTES.find(x => x.id === $("sel-cohorte").value);
-    const pat = Object.entries(c.pat).map(([k, [a, b]]) => `${NOMBRE_PARAM[k][0].toLowerCase() + NOMBRE_PARAM[k].slice(1)} ×${fmt(a, 2)}–${fmt(b, 2)}`);
-    if (c.perdida) pat.push(`pérdida del ${fmt(100 * c.perdida[0], 0)}–${fmt(100 * c.perdida[1], 0)} % de la sangre, con barorreflejo`);
-    if (c.vol[1] > 0) pat.push(`${fmt(c.vol[0], 0)}–${fmt(c.vol[1], 0)} mL de líquido retenido`);
-    if (c.vd) pat.push("ventrículo derecho afectado en 1 de cada 3 pacientes");
-    if (c.agudo) pat.push("shock agudo, con barorreflejo");
-    if (c.fcExtra) pat.push(`frecuencia cardíaca de base +${c.fcExtra} lpm`);
-    if (c.paiMax) pat.push(`IC estable: se descartan los pacientes con presión de enclavamiento > ${c.paiMax} mmHg`);
-    $("nota-cohorte").textContent = (pat.length ? "Patología: " + pat.join("; ") + ". " : "") + "Cada persona varía ±20 % alrededor de los valores normales.";
+    const pat = Object.entries(c.pat).map(([k, [a, b]]) => `${minuscula(nombreParam(k))} ×${fmt(a, 2)}–${fmt(b, 2)}`);
+    if (c.perdida) pat.push(tr("n_perdida", { a: fmt(100 * c.perdida[0], 0), b: fmt(100 * c.perdida[1], 0) }));
+    if (c.vol[1] > 0) pat.push(tr("n_liquido", { a: fmt(c.vol[0], 0), b: fmt(c.vol[1], 0) }));
+    if (c.vd) pat.push(tr("n_vd"));
+    if (c.agudo) pat.push(tr("n_agudo"));
+    if (c.fcExtra) pat.push(tr("n_fc", { n: c.fcExtra }));
+    if (c.paiMax) pat.push(tr("n_pai", { n: c.paiMax }));
+    $("nota-cohorte").textContent = (pat.length ? tr("patologia", { x: pat.join("; ") }) : "") + tr("n_variacion");
   }
   $("sel-cohorte").addEventListener("change", notaCohorte);
   $("sel-medicacion").addEventListener("change", notaMedicacion);
@@ -1510,7 +1954,7 @@ self.onmessage = function (ev) {
   for (const id of ["esc-reposo", "esc-hemorragia"]) $(id).addEventListener("change", () => { $("opciones-hemorragia").hidden = !$("esc-hemorragia").checked; });
   $("rng-perdida").addEventListener("input", () => {
     const f = factoresPerfil(perfilCrear());
-    $("out-perdida").textContent = `${$("rng-perdida").value} % · ${fmt(SANGRE_REF * f.s * $("rng-perdida").value / 100, 0)} mL`;
+    $("out-perdida").textContent = tr("out_perdida", { p: $("rng-perdida").value, ml: fmt(SANGRE_REF * f.s * $("rng-perdida").value / 100, 0) });
   });
   $("btn-editar").addEventListener("click", () => {
     if (!ultimo) return;
@@ -1527,10 +1971,49 @@ self.onmessage = function (ev) {
     if (pac.perdida > 0) $("rng-perdida").value = Math.round(100 * pac.perdida);
     $("rng-perdida").dispatchEvent(new Event("input"));
     cambiarModo(true);
-    $("estado-sim").textContent = "Paciente copiado. Cambia los valores y pulsa «Simular». (Los parámetros sin deslizador conservan los valores normales).";
+    vivo("estado-sim", () => tr("copiado"));
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-  construirDeslizadores();
+  // ------------------------------------------------------------------ idioma
+  // Pone todos los textos en el idioma elegido sin perder lo que hay en pantalla (opciones elegidas, deslizadores,
+  // último paciente simulado).
+  function aplicarIdioma(id) {
+    IDIOMA = I18N[id] ? id : "es";
+    document.documentElement.lang = IDIOMA;
+    document.title = tr("titulo");
+    document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = tr(e.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach(e => { e.innerHTML = tr(e.dataset.i18nHtml); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(e => { e.setAttribute("aria-label", tr(e.dataset.i18nAria)); });
+    document.querySelectorAll("[data-idioma]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.idioma === IDIOMA)));
+    $("acerca").innerHTML = LG().acerca;
+    const coh = $("sel-cohorte").value, med = $("sel-medicacion").value;
+    $("sel-cohorte").innerHTML = COHORTES.map(c => `<option value="${c.id}">${nombreCoh(c)}</option>`).join("");
+    $("sel-medicacion").innerHTML = Object.keys(MEDICAMENTOS).map(k => `<option value="${k}">${medTxt(k).nombre}</option>`).join("");
+    if (coh) $("sel-cohorte").value = coh;
+    if (med) $("sel-medicacion").value = med;
+    construirDeslizadores();
+    if (Object.keys(valores).length) ponerDeslizadores({ ...valores });
+    $("rng-perdida").dispatchEvent(new Event("input"));
+    notaCohorte(); notaMedicacion(); resumenPerfil();
+    for (const [elemento, fn] of Object.entries(vivos)) $(elemento).textContent = fn();
+    if (ultimo) pintar(ultimo, ultimoR);
+  }
+  function idiomaInicial() {
+    const pedido = new URLSearchParams(location.search).get("lang");
+    if (I18N[pedido]) return pedido;
+    try { const guardado = localStorage.getItem("simulador-idioma"); if (I18N[guardado]) return guardado; } catch (e) {}
+    return "es";
+  }
+  document.querySelectorAll("[data-idioma]").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.idioma === IDIOMA) return;
+    aplicarIdioma(b.dataset.idioma);
+    try { localStorage.setItem("simulador-idioma", IDIOMA); } catch (e) {}
+    try { const u = new URL(location.href); u.searchParams.set("lang", IDIOMA); history.replaceState(null, "", u); } catch (e) {}
+  }));
+
+  aplicarIdioma(idiomaInicial());
+  vivo("titulo-paciente", () => tr("paciente"));
+  vivo("estado-sim", () => tr("preparando"));
   ponerDeslizadores(NORMAL);
   $("rng-perdida").dispatchEvent(new Event("input"));
   notaCohorte(); notaMedicacion(); resumenPerfil();
@@ -1539,15 +2022,15 @@ self.onmessage = function (ev) {
   // primer paciente: el nominal (hombre de 45 años, 1,75 m, 70 kg), para que la página se vea completa al abrirla
   (async () => {
     bloquear(true);
-    $("estado-sim").textContent = "Simulando el paciente nominal…";
+    vivo("estado-sim", () => tr("sim_nominal"));
     const pac = { perfil: { ...PERFIL_REF }, base: { ...NOMINAL }, volBase: 0, aplicarDifFC: false, medicamento: "ninguno", perdida: 0, reflejo: true };
     try {
       const r = await simularPaciente(pac);
-      $("titulo-paciente").textContent = "Paciente nominal (sano)";
-      $("meta-paciente").textContent = `valores normales del modelo · ${fmt(r.ms / 1000, 1)} s`;
-      $("estado-sim").textContent = "Listo. Genera un paciente aleatorio o crea uno.";
+      vivo("titulo-paciente", () => tr("nominal"));
+      vivo("meta-paciente", () => tr("meta_nominal", { s: fmt(r.ms / 1000, 1) }));
+      vivo("estado-sim", () => tr("listo"));
       pintar(pac, r);
-    } catch (e) { $("estado-sim").textContent = "No se pudo iniciar el modelo: " + e.message; }
+    } catch (e) { vivo("estado-sim", () => tr("no_inicia", { e: e.message })); }
     bloquear(false);
   })();
 
