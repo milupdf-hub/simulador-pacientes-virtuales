@@ -33,5 +33,5 @@ simulador **no sirve para diagnosticar ni tratar a pacientes reales**.
 
 ## Autoría
 
-Miloud Slimani (ILIS, Université de Lille), prácticas en el instituto DaSCI de la Universidad de
+El Miloud Arab Slimani (ILIS, Université de Lille), prácticas en el instituto DaSCI de la Universidad de
 Granada, 2026. Tutora: Dra. Rocío Romero Zaliz.
